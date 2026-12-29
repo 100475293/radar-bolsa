@@ -83,7 +83,13 @@ def de_empresa(e):
     r = titulares(e["n"], f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en")
     nombre = plano(e["n"]).split()[0]
     r = [x for x in r if nombre in plano(x["t"])]
-    return sorted(r, key=lambda x: x["f"], reverse=True)[:2]
+    unicos = {}
+    for x in sorted(r, key=lambda x: x["f"], reverse=True):
+        if not RUIDO.search(x["t"]): unicos.setdefault(plano(x["t"])[:40], x)
+    return list(unicos.values())[:2]
+
+MEDIOS = re.compile(r"expansi|economista|cinco d|el pa[ií]s|europa press|infobae|bolsaman|investing|reuters|bloomberg|\befe\b|la vanguardia|el mundo|\babc\b|el confidencial|estrategias de|capital|invertia|el espa[ñn]ol|la raz|forbes|yahoo|finanzas\.com", re.I)
+RUIDO = re.compile(r"call \(|put \(|share price$|market cap|stock price, news|\bindia\b", re.I)
 
 def intenta(fn, *a):
     try: return fn(*a)
@@ -109,7 +115,7 @@ def main():
     mov = sorted((s for s in nombres if s in nuevos and nuevos[s]["fecha"] == dia), key=lambda s: -abs(nuevos[s]["z"]))[:3]
     # titulares del día anterior; se agrupan los que cuentan lo mismo
     ayer = (AHORA.date() - timedelta(days=1)).isoformat()
-    todos = [n for l in notic if l for n in l]
+    todos = [n for l in notic if l for n in l if n["m"] in FEEDS or MEDIOS.search(n["m"])]
     sel = [n for n in todos if n["f"][:10] == ayer]
     if len(sel) < 6: sel = [n for n in todos if n["f"] >= (AHORA - timedelta(hours=48)).isoformat()]
     grupos = []

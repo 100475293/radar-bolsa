@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#101A2B" media="(prefers-color-scheme:dark)">
 <title>Radar de bolsa</title>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Bricolage Grotesque";src:url(fuentes/titulos.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fuentes/texto.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--fondo:#E9EEF3;--hoja:#FBFCFD;--tinta:#17233A;--suave:#55637A;--linea:#CFD8E2;--azul:#2449C8;--sube:#0B7A55;--baja:#C0362C;--ambar:#8A5A00;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--fondo:#101A2B;--hoja:#18253A;--tinta:#E8EDF5;--suave:#A3B0C4;--linea:#2C3B54;--azul:#93ABFF;--sube:#4CC79A;--baja:#FF8A7E;--ambar:#E8B65A;color-scheme:dark}}
 *{box-sizing:border-box}
@@ -128,12 +128,12 @@ function pinta(){const f=fd(D.dia);$('fecha').textContent=f[0].toUpperCase()+f.s
   h('h2',{},'Titulares del '+fd(D.noticias_dia,{day:'numeric',month:'long'})),
   h('ul.tit',{},D.noticias.map(n=>{const a=enl('',n.u);a.append(h('b',{},n.t),h('span.s.p',{},n.m.join(', ')));return h('li',{},a)})));
  if(!fresco)$('ayer').append(h('details.f',{style:'margin-top:2rem'},h('summary',{},h('h3',{},'Último resumen escrito'),h('span.s.p',{},corta(A.resumen.dia)),h('span.mas')),h('div.cu',{},escrito())));
- $('radar').append(h('h2',{},'Empresas nicho con tecnología propia'),h('p',{},'Ninguna cumple del todo los cinco filtros, y es normal: la mayoría de empresas así no se dispara y en algunas se pierde casi todo. Fichas del '+corta(A.fecha)+'.'),h('br'),A.radar.map(e=>ficha(e,'radar')),
+ $('radar').append(h('h2',{},'Empresas nicho con tecnología propia'),h('p',{},'Ninguna cumple del todo los cinco filtros, y es normal: la mayoría de empresas así no se dispara y en algunas se pierde casi todo. Fichas del '+corta(A.fecha)+'.'),h('br'),...A.radar.map(e=>ficha(e,'radar')),
   h('h2',{},'Miradas y descartadas'),h('ul.claves',{},A.descartadas.map(x=>h('li',{},h('h3',{},x[0]),h('p',{},x[1])))));
  const sp=D.precios['^GSPC'],hay=[...A.recomendaciones,...A.radar].map(e=>[e,D.precios[e.id]]).filter(x=>x[1]&&x[1].desde!=null&&sp.desde!=null);
- $('recs').append(h('h2',{},'Por dónde empezar a investigar'),h('p',{},A.entorno),h('p.s.p',{},'Fichas del '+corta(A.fecha)+', ordenadas de más a menos interesante.'),h('br'),A.recomendaciones.map(e=>ficha(e,'rec')),
+ $('recs').append(h('h2',{},'Por dónde empezar a investigar'),h('p',{},A.entorno),h('p.s.p',{},'Fichas del '+corta(A.fecha)+', ordenadas de más a menos interesante.'),h('br'),...A.recomendaciones.map(e=>ficha(e,'rec')),
   h('h2',{},'¿Acierto?'),h('p',{},hay.length?'Lo que ha hecho cada empresa desde el '+corta(A.base)+' frente al S&P 500. Con menos de seis meses, casi todo es suerte.':'Aquí verás qué hace cada empresa desde el '+corta(A.base)+' frente al S&P 500. Empieza a contar con la próxima sesión.'),
-  hay.length?h('table',{},h('tr',{},['Empresa','Ha hecho','S&P 500','Diferencia'].map(x=>h('th',{scope:'col'},x))),hay.map(([e,p])=>h('tr',{},h('td',{},e.n),h('td.num',{},pct(p.desde)),h('td.num',{},pct(sp.desde)),h('td.num.'+col(p.desde-sp.desde),{},pct(p.desde-sp.desde))))):null)}
+  hay.length?h('table',{},h('tr',{},['Empresa','Ha hecho','S&P 500','Diferencia'].map(x=>h('th',{scope:'col'},x))),hay.map(([e,p])=>h('tr',{},h('td',{},e.n),h('td.num',{},pct(p.desde)),h('td.num',{},pct(sp.desde)),h('td.num.'+col(p.desde-sp.desde),{},pct(p.desde-sp.desde))))):'')}
 const tabs=[...document.querySelectorAll('nav button')];
 function ir(b,foco){tabs.forEach(t=>{const s=t==b;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;$(t.getAttribute('aria-controls')).hidden=!s});scrollTo(0,0);history.replaceState(null,'','#'+b.getAttribute('aria-controls'));if(foco)b.focus()}
 tabs.forEach((b,i)=>{b.onclick=()=>ir(b);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)ir(tabs[(i+d+3)%3],1)}});
