@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Radar">
+<meta name="theme-color" content="#E9EEF3" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#101A2B" media="(prefers-color-scheme:dark)">
+<title>Radar de bolsa</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#E9EEF3;--hoja:#FBFCFD;--tinta:#17233A;--suave:#55637A;--linea:#CFD8E2;--azul:#2449C8;--sube:#0B7A55;--baja:#C0362C;--ambar:#8A5A00;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--fondo:#101A2B;--hoja:#18253A;--tinta:#E8EDF5;--suave:#A3B0C4;--linea:#2C3B54;--azul:#93ABFF;--sube:#4CC79A;--baja:#FF8A7E;--ambar:#E8B65A;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1rem/1.5 "Instrument Sans",system-ui,sans-serif;padding-bottom:calc(5.5rem + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+main,header{max-width:62rem;margin:auto;padding:0 1.15rem}
+header{padding-top:calc(1.5rem + env(safe-area-inset-top));padding-bottom:1rem}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,8vw,3.2rem);font-weight:700;letter-spacing:-.025em}
+h2{font-size:1.35rem;margin:2.2rem 0 .8rem}
+h3{font-size:1.15rem}
+p{margin:.35rem 0;max-width:68ch}
+a{color:var(--azul)} .s{color:var(--suave)} .p{font-size:.9rem}
+.sube{color:var(--sube)}.baja{color:var(--baja)} .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px;border-radius:4px}
+nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(.9rem + env(safe-area-inset-bottom));display:flex;background:var(--tinta);border-radius:99px;padding:.3rem;box-shadow:0 8px 24px #0b152840}
+nav button{all:unset;cursor:pointer;color:var(--fondo);padding:.65rem 1rem;border-radius:99px;font-weight:600;font-size:.95rem;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--fondo);color:var(--tinta)}
+nav button:focus-visible{outline:3px solid var(--azul)}
+/* barras del día: el centro es cero */
+.dia{list-style:none;margin:0;padding:0}
+.dia li{display:grid;grid-template-columns:8.6rem 1fr 4.6rem;gap:.7rem;align-items:center;padding:.42rem 0}
+.eje{height:1.15rem;position:relative;background:linear-gradient(var(--linea),var(--linea)) center/1px 100% no-repeat}
+.eje i{position:absolute;top:0;bottom:0;background:var(--sube);border-radius:0 3px 3px 0;left:50%}
+.eje i.n{left:auto;right:50%;background:var(--baja);border-radius:3px 0 0 3px}
+.dia .num{text-align:right;font-weight:600}
+.claves{list-style:none;margin:0;padding:0}
+.claves li{padding:1rem 0;border-top:1px solid var(--linea)} .claves li:first-child{border:0;padding-top:0}
+.pista{border-left:3px solid var(--azul);padding-left:.7rem;margin-top:.6rem}
+.tit{list-style:none;margin:0;padding:0}
+.tit li{border-top:1px solid var(--linea)} .tit a{display:block;padding:.75rem 0;color:inherit;text-decoration:none} .tit a:hover b{text-decoration:underline} .tit b{font-weight:500;display:block}
+@media(min-width:56rem){.dos{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem}}
+details.f{background:var(--hoja);border-radius:14px;margin-bottom:.7rem}
+details.f>summary{list-style:none;cursor:pointer;padding:1rem 1.1rem;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;border-radius:14px}
+summary::-webkit-details-marker{display:none}
+.lec{grid-column:1/-1}
+.ver{font-weight:600;grid-column:1/-1;font-size:.95rem} .estudiar{color:var(--sube)} .esperar{color:var(--ambar)} .pasar{color:var(--baja)}
+.mas{grid-column:1/-1;color:var(--azul);font-weight:600;font-size:.9rem} details[open] .mas::before{content:"Cerrar"} details:not([open]) .mas::before{content:"Ver los datos"}
+.cu{padding:0 1.1rem 1.2rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.9rem 1.2rem;margin:.4rem 0 1.1rem;padding:1rem 0;border-block:1px solid var(--linea)}
+dt{color:var(--suave);font-size:.88rem} dd{margin:0;font-weight:600}
+.cu h4{margin:1rem 0 .2rem;font-size:1rem} .cu ul{margin:.2rem 0;padding-left:1.1rem} .cu li{margin:.25rem 0;max-width:66ch}
+svg.g{width:100%;height:64px;display:block;overflow:visible}
+.fil{display:flex;gap:.3rem;align-items:center;grid-column:1/-1} .fil i{width:1.5rem;height:.45rem;border-radius:2px;background:var(--linea)} .fil i.si{background:var(--sube)} .fil i.no{background:var(--baja)} .fil span{margin-left:.4rem}
+ul.chk{list-style:none;padding:0} .chk li{display:grid;grid-template-columns:4.8rem 1fr;gap:.4rem} .chk b{font-weight:600}
+table{border-collapse:collapse;width:100%} th,td{text-align:right;padding:.55rem .3rem;border-top:1px solid var(--linea)} th:first-child,td:first-child{text-align:left} th{font-weight:500;color:var(--suave);font-size:.88rem;border:0}
+.aviso{background:color-mix(in srgb,var(--ambar) 14%,transparent);padding:.7rem .9rem;border-radius:8px}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--linea)}
+section[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><h1 id="fecha">Cargando…</h1><p class="s" id="sub"></p><p class="aviso" id="aviso" hidden></p></header>
+<main>
+<section id="ayer" role="tabpanel" aria-labelledby="t-ayer"></section>
+<section id="radar" role="tabpanel" aria-labelledby="t-radar" hidden></section>
+<section id="recs" role="tabpanel" aria-labelledby="t-recs" hidden></section>
+<footer class="s p"><p>Precios de Yahoo Finance y titulares de medios públicos, actualizados cada mañana. Las fichas llevan fecha y no cambian solas. Son análisis generales de empresas, no asesoramiento financiero: no tienen en cuenta tu situación.</p></footer>
+</main>
+<nav role="tablist" aria-label="Secciones">
+<button role="tab" id="t-ayer" aria-controls="ayer" aria-selected="true">Ayer</button>
+<button role="tab" id="t-radar" aria-controls="radar" aria-selected="false" tabindex="-1">Radar</button>
+<button role="tab" id="t-recs" aria-controls="recs" aria-selected="false" tabindex="-1">Recomendaciones</button>
+</nav>
+<script>
+const $=i=>document.getElementById(i);
+// Los textos externos entran siempre como texto, nunca como HTML
+function h(t,a={},...c){const [n,...k]=t.split('.');const e=document.createElement(n);if(k.length)e.className=k.join(' ');for(const x in a)e.setAttribute(x,a[x]);c.flat().forEach(x=>x!=null&&e.append(x));return e}
+const url=u=>/^https?:\/\//.test(u)?u:'#';
+const enl=(t,u)=>h('a',{href:url(u),target:'_blank',rel:'noopener noreferrer'},t);
+const nf=(x,d=1)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});
+const pct=(x,d=1)=>{const r=+x.toFixed(d);return (r>0?'+':r<0?'−':'')+nf(Math.abs(r),d)+'%'};
+const col=x=>x>0?'sube':x<0?'baja':'s';
+const fd=(s,o={weekday:'long',day:'numeric',month:'long'})=>new Date(s.slice(0,10)+'T12:00').toLocaleDateString('es-ES',o);
+const corta=s=>fd(s,{day:'numeric',month:'short'});
+const MON={USD:'$',EUR:'€'};
+const POR={'^TNX':['Las acciones caras y las que aún no ganan dinero suelen sufrir.','Da aire a las acciones, sobre todo a las de crecimiento.'],
+'BZ=F':['Ayuda a las petroleras y encarece volar y transportar.','Alivia a aerolíneas y transporte, y pesa en las petroleras.'],
+'GC=F':['Suele subir cuando se busca refugio o bajan los tipos.','Suele caer cuando hay menos miedo o los tipos altos hacen más atractivos los bonos.'],
+'EURUSD=X':['Tus acciones en dólares valen algo menos en euros.','Tus acciones en dólares valen algo más en euros.'],
+'SOXX':['Arrastra a todo lo relacionado con la IA. Mira si hay noticias de China o de resultados.','Arrastra a todo lo relacionado con la IA. Mira si hay noticias de China o de resultados.'],
+'IWM':['El dinero se anima con empresas pequeñas: buena señal para el radar.','Se huye del riesgo: mala señal para el radar.']};
+function fila(s){const p=D.precios[s];if(!p)return null;const b=s=='^TNX';return {n:D.nombres[s],v:b?p.dif*100:p.d1,t:b?(p.dif>0?'+':p.dif<0?'−':'')+nf(Math.abs(p.dif),2)+' pt':pct(p.d1,2),w:p.d1,f:p.fecha}}
+function barras(l){const r=l.map(fila).filter(Boolean),m=Math.max(1,...r.map(x=>Math.abs(x.w)));
+ return h('ul.dia',{},r.map(x=>{const i=h('i'+(x.w<0?'.n':''));i.style.width=Math.abs(x.w)/m*50+'%';return h('li',{},h('span',{},x.n,x.f!=D.dia?h('span.s.p',{},' ('+corta(x.f)+')'):null),h('span.eje',{'aria-hidden':'true'},i),h('span.num.'+col(x.w),{},x.t))}))}
+function graf(p){const g=p.g,a=Math.min(...g),b=Math.max(...g)-a||1,N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg'),l=document.createElementNS(N,'polyline');
+ s.setAttribute('viewBox','0 0 300 64');s.setAttribute('preserveAspectRatio','none');s.setAttribute('class','g');s.setAttribute('role','img');s.setAttribute('aria-label','Precio de las últimas 60 sesiones');
+ l.setAttribute('points',g.map((y,i)=>(i/(g.length-1)*300).toFixed(1)+','+(60-(y-a)/b*56).toFixed(1)).join(' '));l.setAttribute('fill','none');l.setAttribute('stroke','var(--azul)');l.setAttribute('stroke-width','2');l.setAttribute('vector-effect','non-scaling-stroke');s.append(l);return s}
+function avisos(p){const r=[];if(p.m1<=-15)r.push('Ha caído un '+nf(-p.m1,0)+'% en un mes.');if(p.m1>=30)r.push('Ha subido un '+nf(p.m1,0)+'% en un mes: ojo con llegar tarde.');if(p.p>=p.max*.97)r.push('Está junto a su máximo del último año.');if(p.p<=p.min*1.05)r.push('Está junto a su mínimo del último año.');return r}
+function ficha(e,tipo){const p=D.precios[e.id],si=tipo=='radar'?e.s.map((x,i)=>i==4&&p?(p.a1<300?'si':'no'):x):null;
+ const V={estudiar:'Estudiarla a fondo',esperar:'Esperar un dato',pasar:'Dejarla pasar por ahora'},T={si:'Cumple',no:'No cumple',duda:'En duda'};
+ const s=h('summary',{},h('div',{},h('h3',{},e.n),h('span.s.p',{},e.q)),
+  p?h('div.num',{style:'text-align:right'},h('b',{},nf(p.p,2)+' '+(MON[p.mon]||p.mon)),h('div.p.'+col(p.d1),{},pct(p.d1,1))):null,
+  tipo=='radar'?h('div.fil',{},si.map(x=>h('i.'+x,{'aria-hidden':'true'})),h('span.s.p',{},'Cumple '+si.filter(x=>x=='si').length+' de 5 filtros')):h('span.ver.'+e.v,{},V[e.v]),
+  h('p.lec',{},e.l),h('span.mas'));
+ const c=h('div.cu');
+ if(p){c.append(h('p.s.p',{},'Últimas 60 sesiones, hasta el '+corta(p.fecha)),graf(p),h('p.p',{},'Un mes ',h('b.num.'+col(p.m1),{},pct(p.m1)),', un año ',h('b.num.'+col(p.a1),{},pct(p.a1,0)),'. Cierres del último año entre '+nf(p.min,2)+' y '+nf(p.max,2)+'.'));avisos(p).forEach(a=>c.append(h('p.aviso.p',{},a)))}
+ c.append(h('dl',{},e.d.map(([a,b])=>h('div',{},h('dt',{},a),h('dd',{},b)))));
+ if(tipo=='radar')c.append(h('h4',{},'Lo que me frena'),h('p',{},e.r),h('h4',{},'Filtros'),h('ul.chk',{},si.map((x,i)=>h('li',{},h('b.p',{},T[x]),h('span.p',{},A.filtros[i])))));
+ else c.append(h('h4',{},'A favor'),h('ul',{},e.a.map(x=>h('li',{},x))),h('h4',{},'En contra'),h('ul',{},e.c.map(x=>h('li',{},x))),h('h4',{},'Qué me haría cambiar de opinión'),h('p',{},e.k));
+ const n=(D.empresas||{})[e.id];if(n)c.append(h('h4',{},'Últimos titulares'),h('ul.tit',{},n.map(x=>h('li',{},enl('',x.u))) ));
+ if(n)c.querySelectorAll('.tit a').forEach((a,i)=>a.append(h('b',{},n[i].t),h('span.s.p',{},n[i].m+', '+corta(n[i].f))));
+ c.append(h('p.s.p',{},'Fuentes: ',e.f.map((x,i)=>[i?', ':'',enl(x[0],x[1])]).flat()));
+ return h('details.f',{},s,c)}
+function escrito(){const R=A.resumen;return h('ul.claves',{},R.puntos.map(x=>h('li',{},h('h3',{},x.t),h('p',{},x.x),h('p.pista',{},x.m),h('p.s.p',{},x.f.map((f,i)=>[i?', ':'',enl(f[0],f[1])]).flat()))))}
+let D,A;
+async function lee(f){const l=[f+'?'+Date.now()];const u=location.hostname.match(/^(.+)\.github\.io$/);if(u)l.push(`https://raw.githubusercontent.com/${u[1]}/${location.pathname.split('/')[1]}/main/${f}`);
+ const r=(await Promise.all(l.map(x=>fetch(x).then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean);if(!r.length)throw 0;return r.sort((a,b)=>(b.hecho||b.fecha).localeCompare(a.hecho||a.fecha))[0]}
+function pinta(){const f=fd(D.dia);$('fecha').textContent=f[0].toUpperCase()+f.slice(1);$('sub').textContent='Última sesión cerrada en Wall Street. Actualizado el '+corta(D.hecho)+' a las '+D.hecho.slice(11,16)+'.';
+ const h1=(Date.now()-new Date(D.hecho))/36e5;if(h1>40){$('aviso').hidden=false;$('aviso').textContent='Estos datos tienen más de un día. La actualización de la mañana no ha funcionado.'}
+ const fresco=A.resumen.dia>=D.dia;
+ const mov=h('ul.claves',{},D.movimientos.map(s=>{const x=fila(s);return h('li',{},h('h3',{},x.n+' ',h('span.num.'+col(x.w),{},x.t)),h('p',{},(POR[s]||[])[x.w>0?0:1]||'Es de lo que más se ha salido de su movimiento habitual. Busca el motivo en los titulares.'))}));
+ $('ayer').append(h('div.dos',{},h('div',{},h('h2',{},'Cómo cerró todo'),barras(D.mercado),h('h2',{},'Por sectores'),barras(D.sectores)),
+  h('div',{},fresco?[h('h2',{},'Las tres cosas que pasaron'),escrito()]:[h('h2',{},'Lo que se salió de lo normal'),mov])),
+  h('h2',{},'Titulares del '+fd(D.noticias_dia,{day:'numeric',month:'long'})),
+  h('ul.tit',{},D.noticias.map(n=>{const a=enl('',n.u);a.append(h('b',{},n.t),h('span.s.p',{},n.m.join(', ')));return h('li',{},a)})));
+ if(!fresco)$('ayer').append(h('details.f',{style:'margin-top:2rem'},h('summary',{},h('h3',{},'Último resumen escrito'),h('span.s.p',{},corta(A.resumen.dia)),h('span.mas')),h('div.cu',{},escrito())));
+ $('radar').append(h('h2',{},'Empresas nicho con tecnología propia'),h('p',{},'Ninguna cumple del todo los cinco filtros, y es normal: la mayoría de empresas así no se dispara y en algunas se pierde casi todo. Fichas del '+corta(A.fecha)+'.'),h('br'),A.radar.map(e=>ficha(e,'radar')),
+  h('h2',{},'Miradas y descartadas'),h('ul.claves',{},A.descartadas.map(x=>h('li',{},h('h3',{},x[0]),h('p',{},x[1])))));
+ const sp=D.precios['^GSPC'],hay=[...A.recomendaciones,...A.radar].map(e=>[e,D.precios[e.id]]).filter(x=>x[1]&&x[1].desde!=null&&sp.desde!=null);
+ $('recs').append(h('h2',{},'Por dónde empezar a investigar'),h('p',{},A.entorno),h('p.s.p',{},'Fichas del '+corta(A.fecha)+', ordenadas de más a menos interesante.'),h('br'),A.recomendaciones.map(e=>ficha(e,'rec')),
+  h('h2',{},'¿Acierto?'),h('p',{},hay.length?'Lo que ha hecho cada empresa desde el '+corta(A.base)+' frente al S&P 500. Con menos de seis meses, casi todo es suerte.':'Aquí verás qué hace cada empresa desde el '+corta(A.base)+' frente al S&P 500. Empieza a contar con la próxima sesión.'),
+  hay.length?h('table',{},h('tr',{},['Empresa','Ha hecho','S&P 500','Diferencia'].map(x=>h('th',{scope:'col'},x))),hay.map(([e,p])=>h('tr',{},h('td',{},e.n),h('td.num',{},pct(p.desde)),h('td.num',{},pct(sp.desde)),h('td.num.'+col(p.desde-sp.desde),{},pct(p.desde-sp.desde))))):null)}
+const tabs=[...document.querySelectorAll('nav button')];
+function ir(b,foco){tabs.forEach(t=>{const s=t==b;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;$(t.getAttribute('aria-controls')).hidden=!s});scrollTo(0,0);history.replaceState(null,'','#'+b.getAttribute('aria-controls'));if(foco)b.focus()}
+tabs.forEach((b,i)=>{b.onclick=()=>ir(b);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)ir(tabs[(i+d+3)%3],1)}});
+Promise.all([lee('data/datos.json'),lee('data/analisis.json')]).then(([d,a])=>{D=d;A=a;pinta();const t=tabs.find(b=>'#'+b.getAttribute('aria-controls')==location.hash);if(t)ir(t)}).catch(e=>{console.error(e);$('fecha').textContent='No se han podido cargar los datos';$('sub').textContent='Comprueba la conexión y vuelve a abrir la página.'});
+</script>
+</body>
+</html>

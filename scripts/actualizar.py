@@ -19,7 +19,7 @@ SECTORES = {"SOXX": "Semiconductores", "XLF": "Bancos de EE. UU.", "XLE": "Energ
             "ITA": "Defensa", "IWM": "Empresas pequeñas", "IGV": "Software", "XLY": "Consumo"}
 FEEDS = {
     "Expansión": "https://e00-expansion.uecdn.es/rss/mercados.xml",
-    "elEconomista": "https://www.eleconomista.es/rss/rss-mercados.php",
+    "Google Noticias": "https://news.google.com/rss/search?q=(bolsa+OR+%22Wall+Street%22+OR+%22Ibex+35%22+OR+resultados+empresariales)+when:2d&hl=es&gl=ES&ceid=ES:es",
     "Cinco Días": "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada",
     "Investing.com": "https://es.investing.com/rss/news_25.rss",
     "CNBC": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
@@ -73,8 +73,17 @@ def titulares(nombre, url):
             try: f = datetime.fromisoformat(p.replace("Z", "+00:00"))
             except Exception: continue
         if f.tzinfo is None: f = f.replace(tzinfo=timezone.utc)
-        out.append({"t": t[:180], "u": l, "m": nombre, "f": f.astimezone(MAD).isoformat(timespec="minutes")})
+        medio = (it.findtext("source") or nombre).strip()
+        if t.endswith(" - " + medio): t = t[: -len(medio) - 3]
+        out.append({"t": t[:180], "u": l, "m": medio, "f": f.astimezone(MAD).isoformat(timespec="minutes")})
     return out
+
+def de_empresa(e):
+    q = urllib.parse.quote(f'"{e["n"]}" (stock OR shares OR acciones OR results) when:21d')
+    r = titulares(e["n"], f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en")
+    nombre = plano(e["n"]).split()[0]
+    r = [x for x in r if nombre in plano(x["t"])]
+    return sorted(r, key=lambda x: x["f"], reverse=True)[:2]
 
 def intenta(fn, *a):
     try: return fn(*a)
@@ -87,6 +96,8 @@ def main():
     simb = list(dict.fromkeys([*MERCADO, *SECTORES, *ids]))
     with ThreadPoolExecutor(4) as ex:
         res = dict(zip(simb, ex.map(lambda s: intenta(precio, s), simb)))
+        fichas = AN["recomendaciones"] + AN["radar"]
+        propias = {e["id"]: r for e, r in zip(fichas, ex.map(lambda e: intenta(de_empresa, e), fichas)) if r}
         notic = list(ex.map(lambda x: intenta(titulares, *x), FEEDS.items()))
     nuevos = {s: p for s, p in res.items() if p}
     if len(nuevos) < len(simb) / 2: sys.exit("Demasiados fallos: no se toca datos.json")
@@ -109,18 +120,20 @@ def main():
                 if n["m"] not in [x["m"] for x in g["n"]]: g["n"].append(n)
                 break
         else: grupos.append({"k": k, "n": [n]})
-    tema = re.compile(r"bolsa|ibex|acci|wall st|nasdaq|fed\b|bce|tipos|inflaci|resultad|benefici|chip|petrol|bono|banco|empresa|stock|rate|inflation|earning|oil|treasur|tech|nvidia|tariff|arancel|opa\b|econom")
+    tema = re.compile(r"bolsa|ibex|acci|wall st|nasdaq|fed\b|bce|tipos|inflaci|resultad|benefici|chip|petrol|bono|banco|empresa|stock|rate|inflation|earning|oil|treasur|nvidia|tariff|arancel|opa\b|econom")
     grupos.sort(key=lambda g: (-len(g["n"]), not tema.search(plano(g["n"][0]["t"]))))
+    buenos = [g for g in grupos if tema.search(plano(g["n"][0]["t"]))]
+    if len(buenos) >= 5: grupos = buenos
     elegidas, por = [], {}
     for g in grupos:
         m = g["n"][0]["m"]
-        if por.get(m, 0) >= 3: continue
+        if por.get(m, 0) >= 2: continue
         por[m] = por.get(m, 0) + 1
         elegidas.append({"t": g["n"][0]["t"], "u": g["n"][0]["u"], "m": [x["m"] for x in g["n"]]})
-        if len(elegidas) == 10: break
+        if len(elegidas) == 8: break
     datos = {"hecho": AHORA.isoformat(timespec="minutes"), "dia": dia, "noticias_dia": ayer,
              "nombres": nombres, "mercado": list(MERCADO), "sectores": list(SECTORES),
-             "movimientos": mov, "precios": precios, "noticias": elegidas or prev.get("noticias", [])}
+             "movimientos": mov, "precios": precios, "empresas": propias or prev.get("empresas", {}), "noticias": elegidas or prev.get("noticias", [])}
     SALIDA.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
     print("OK", len(nuevos), "de", len(simb), "precios;", len(todos), "titulares leídos;", len(elegidas), "elegidos; sesión", dia)
 
