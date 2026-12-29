@@ -17,6 +17,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1rem/1.5 "Instrument Sans",system-ui,sans-serif;padding-bottom:calc(5.5rem + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
 main,header{max-width:62rem;margin:auto;padding:0 1.15rem}
+main h2:first-child{margin-top:1rem}
 header{padding-top:calc(1.5rem + env(safe-area-inset-top));padding-bottom:1rem}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
 h1{font-size:clamp(2rem,8vw,3.2rem);font-weight:700;letter-spacing:-.025em}
@@ -42,6 +43,7 @@ nav button:focus-visible{outline:3px solid var(--azul)}
 .pista{border-left:3px solid var(--azul);padding-left:.7rem;margin-top:.6rem}
 .tit{list-style:none;margin:0;padding:0}
 .tit li{border-top:1px solid var(--linea)} .tit a{display:block;padding:.75rem 0;color:inherit;text-decoration:none} .tit a:hover b{text-decoration:underline} .tit b{font-weight:500;display:block}
+@media(max-width:55.99rem){.dos{display:flex;flex-direction:column}.dos>:last-child{order:-1}}
 @media(min-width:56rem){.dos{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem}}
 details.f{background:var(--hoja);border-radius:14px;margin-bottom:.7rem}
 details.f>summary{list-style:none;cursor:pointer;padding:1rem 1.1rem;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;border-radius:14px}
@@ -52,7 +54,7 @@ summary::-webkit-details-marker{display:none}
 .cu{padding:0 1.1rem 1.2rem}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.9rem 1.2rem;margin:.4rem 0 1.1rem;padding:1rem 0;border-block:1px solid var(--linea)}
 dt{color:var(--suave);font-size:.88rem} dd{margin:0;font-weight:600}
-.cu h4{margin:1rem 0 .2rem;font-size:1rem} .cu ul{margin:.2rem 0;padding-left:1.1rem} .cu li{margin:.25rem 0;max-width:66ch}
+.cu h4{margin:1rem 0 .2rem;font-size:1rem} .cu ul:not(.tit){margin:.2rem 0;padding-left:1.1rem} .cu li{margin:.25rem 0;max-width:66ch}
 svg.g{width:100%;height:64px;display:block;overflow:visible}
 .fil{display:flex;gap:.3rem;align-items:center;grid-column:1/-1} .fil i{width:1.5rem;height:.45rem;border-radius:2px;background:var(--linea)} .fil i.si{background:var(--sube)} .fil i.no{background:var(--baja)} .fil span{margin-left:.4rem}
 ul.chk{list-style:none;padding:0} .chk li{display:grid;grid-template-columns:4.8rem 1fr;gap:.4rem} .chk b{font-weight:600}
@@ -104,7 +106,7 @@ function ficha(e,tipo){const p=D.precios[e.id],si=tipo=='radar'?e.s.map((x,i)=>i
  const V={estudiar:'Estudiarla a fondo',esperar:'Esperar un dato',pasar:'Dejarla pasar por ahora'},T={si:'Cumple',no:'No cumple',duda:'En duda'};
  const s=h('summary',{},h('div',{},h('h3',{},e.n),h('span.s.p',{},e.q)),
   p?h('div.num',{style:'text-align:right'},h('b',{},nf(p.p,2)+' '+(MON[p.mon]||p.mon)),h('div.p.'+col(p.d1),{},pct(p.d1,1))):null,
-  tipo=='radar'?h('div.fil',{},si.map(x=>h('i.'+x,{'aria-hidden':'true'})),h('span.s.p',{},'Cumple '+si.filter(x=>x=='si').length+' de 5 filtros')):h('span.ver.'+e.v,{},V[e.v]),
+  tipo=='radar'?h('div.fil',{},si.map(x=>h('i.'+x,{'aria-hidden':'true'})),h('span.s.p',{},['si','no','duda'].map((k,i)=>[si.filter(x=>x==k).length,['cumple','no','en duda'][i]]).filter(x=>x[0]).map(x=>x.join(' ')).join(', '))):h('span.ver.'+e.v,{},V[e.v]),
   h('p.lec',{},e.l),h('span.mas'));
  const c=h('div.cu');
  if(p){c.append(h('p.s.p',{},'Últimas 60 sesiones, hasta el '+corta(p.fecha)),graf(p),h('p.p',{},'Un mes ',h('b.num.'+col(p.m1),{},pct(p.m1)),', un año ',h('b.num.'+col(p.a1),{},pct(p.a1,0)),'. Cierres del último año entre '+nf(p.min,2)+' y '+nf(p.max,2)+'.'));avisos(p).forEach(a=>c.append(h('p.aviso.p',{},a)))}
