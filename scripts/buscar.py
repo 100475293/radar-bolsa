@@ -34,7 +34,6 @@ def cuentas(s):
     out = {t: {} for t in TIPOS}
     for r in json.loads(baja(u))["timeseries"]["result"]:
         k = r["meta"]["type"][0]
-        if s == "MASS": CRUDO[k] = {x["asOfDate"]: 1 for x in r.get(k) or [] if x}
         for x in r.get(k) or []:
             if x: out[k[9:]][x["asOfDate"][:7]] = x["reportedValue"]["raw"]
     # Yahoo no siempre rellena el mismo campo
@@ -54,7 +53,6 @@ def hace_un_ano(serie, mes):
         v = serie.get(f"{i // 12}-{i % 12 + 1:02d}")
         if v is not None: return v
 
-CRUDO = {}
 MOTIVOS = Counter()
 def no(m): MOTIVOS[m] += 1
 
@@ -71,7 +69,9 @@ def evalua(s):
     gw = c["Goodwill"]; g1, g0 = gw.get(mes), hace_un_ano(gw, mes)
     if g1 and g0 is None and len(gw) < 4: compra = None
     else: compra = (g1 or 0) - (g0 or 0) > .05 * ant * 4
-    f1 = "si" if compra is False else "duda"
+    ult = [v[k] for k in sorted(v)]
+    salto = max(b / a for a, b in zip(ult, ult[1:]) if a > 0)   # cambio brusco: compra, venta de división o dato raro
+    f1 = "si" if compra is False and salto < 1.6 else "duda"
     fcl = [c["FreeCashFlow"][k] for k in sorted(c["FreeCashFlow"])[-4:]]
     caja = c["CashCashEquivalentsAndShortTermInvestments"].get(mes)
     anual = sum(fcl) / len(fcl) * 4 if len(fcl) >= 2 else None
@@ -83,10 +83,12 @@ def evalua(s):
     f4 = "duda" if dil is None or 8 < dil <= 15 else "si" if dil <= 8 else "no"
     if "no" in (f3, f4): return no("sin caja" if f3 == "no" else "emite acciones")
     p = precio(s)
-    if p["a1"] >= 300 or p["p"] < 1 or (a1 and not 5e7 < a1 * p["p"] < 1e10): return no("precio o tamaño")
+    if p["a1"] >= 300 or p["p"] < 1 or (a1 and not 5e7 < a1 * p["p"] < 5e9): return no("precio o tamaño")
     s5 = [f1, "si", f3, f4, "si"]
     pts = 20 * s5.count("si") + min(crece, 100) / 4 + min(margen, 80) / 8 + (5 if anual and anual > 0 else 0) - max(0, p["m1"] - 30) / 5
-    return {"id": s, "s": s5, "pts": round(pts, 1), "mes": mes, "ventas": v[mes], "crece": round(crece, 1), "margen": round(margen, 1),
+    vale = a1 * p["p"] if a1 else None
+    pts += 8 if vale and vale < 1e9 else 4 if vale and vale < 2.5e9 else 0
+    return {"id": s, "vale": vale, "s": s5, "pts": round(pts, 1), "mes": mes, "ventas": v[mes], "crece": round(crece, 1), "margen": round(margen, 1),
             "caja": caja, "anual": anual, "anos": round(anos, 1) if anos else None, "dil": round(dil, 1) if dil is not None else None, "p": p}
 
 def quien(s):
@@ -107,7 +109,6 @@ def main():
         except Exception as e: fallos.append(f"{s}:{type(e).__name__}"); return None
     with ThreadPoolExecutor(3) as ex: r = [x for x in ex.map(prueba, uni) if x]
     print(len(uni), "miradas,", len(fallos), "con fallo,", len(r), "pasan;", " ".join(fallos[:25]), dict(MOTIVOS))
-    c = CRUDO; print({k: list(v) for k, v in c.items()}) ; c = cuentas("MASS"); print({k: v for k, v in c.items()})
     if not r: sys.exit("Nadie pasa: se queda el radar anterior")
     if len(fallos) > len(uni) / 3: sys.exit("Demasiados fallos: se queda el radar anterior")
     antes = {e["id"]: e for e in prev.get("empresas", [])}
@@ -121,6 +122,6 @@ def main():
     salen = [{"n": e["n"], "f": HOY, "x": "Sigue pasando los filtros, pero hay otras mejores." if i in pasan else "Ya no pasa los filtros."} for i, e in antes.items() if i not in ids]
     SALIDA.write_text(json.dumps({"hecho": AHORA.isoformat(timespec="minutes"), "miradas": len(uni) - len(fallos), "pasan": len(r), "empresas": top,
                                   "salen": (salen + prev.get("salen", []))[:10]}, ensure_ascii=False, separators=(",", ":")))
-    for e in top: print(e["id"], e["n"], "|", e["q"], e["pts"], e["s"], e["mes"], e["ventas"], e["crece"], e["margen"], e["caja"], e["anual"], e["dil"], e["p"]["m1"], e["p"]["a1"])
+    for e in top: print(e["id"], e["n"], "|", e["q"], e["pts"], e["s"], e["mes"], e["ventas"], e["crece"], e["margen"], e["caja"], e["anual"], e["dil"], e["p"]["m1"], e["p"]["a1"], round((e["vale"] or 0)/1e6))
 
 if __name__ == "__main__": main()
