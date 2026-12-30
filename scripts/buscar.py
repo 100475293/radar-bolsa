@@ -14,7 +14,7 @@ LASR LPTH AEHR CAMT NVTS INDI AMBA CEVA SITM CRDO ALAB MXL PDFS ACLS ICHR UCTT N
 EOSE FLNC ENVX AMPX QS SLDP BE SES SERV SYM CGNX OUST HSAI ARBE MVIS KOPN VUZI IRTC TMDX PRCT AXGN SIBN GKOS BFLY HYPR CLPT TEM
 QSI PACB TXG SOUN BBAI INOD APLD MP USAR ATOM SSYS PRLB MITK INTT ASYS PLAB VECO COHU FORM ONTO NVMI CLFD ADTN GILT SATL VSAT
 JEN.DE DNR.MI SOI.PA ALRIB.PA ELG.DE AIXA.DE SMHN.DE LPK.DE BESI.AS EXA.PA EXENS.PA R3NK.DE HAG.DE OHB.DE MELE.BR XFAB.PA IBAB.BR""".split()
-TIPOS = ["TotalRevenue", "GrossProfit", "Goodwill", "CashCashEquivalentsAndShortTermInvestments", "FreeCashFlow", "DilutedAverageShares"]
+TIPOS = ["TotalRevenue", "GrossProfit", "Goodwill", "CashCashEquivalentsAndShortTermInvestments", "FreeCashFlow", "DilutedAverageShares", "OperatingRevenue", "CostOfRevenue", "BasicAverageShares", "OrdinarySharesNumber", "ShareIssued"]
 FUERA = ("Biotechnology", "Drug", "Shell", "Bank", "Insurance", "REIT", "Capital Markets", "Credit", "Asset Management", "Oil", "Gold", "Real Estate")
 SECTOR = {"Semiconductors": "Semiconductores", "Semiconductor Equipment & Materials": "Equipos y materiales para chips", "Aerospace & Defense": "Defensa y espacio",
  "Medical Devices": "Aparatos médicos", "Medical Instruments & Supplies": "Instrumental médico", "Scientific & Technical Instruments": "Instrumentos científicos",
@@ -34,9 +34,18 @@ def cuentas(s):
     out = {t: {} for t in TIPOS}
     for r in json.loads(baja(u))["timeseries"]["result"]:
         k = r["meta"]["type"][0]
+        if s == "MASS": CRUDO[k] = {x["asOfDate"]: 1 for x in r.get(k) or [] if x}
         for x in r.get(k) or []:
             if x: out[k[9:]][x["asOfDate"][:7]] = x["reportedValue"]["raw"]
+    # Yahoo no siempre rellena el mismo campo
+    if not c_ok(out["TotalRevenue"]):
+        g, k = out["GrossProfit"], out["CostOfRevenue"]
+        out["TotalRevenue"] = out["OperatingRevenue"] if c_ok(out["OperatingRevenue"]) else {m: g[m] + k[m] for m in g if m in k}
+    for t in ("OrdinarySharesNumber", "ShareIssued", "BasicAverageShares"):
+        if not c_ok(out["DilutedAverageShares"]): out["DilutedAverageShares"] = out[t]
     return out
+
+def c_ok(d): return len(d) >= 4
 
 def hace_un_ano(serie, mes):
     a, m = map(int, mes.split("-"))
@@ -45,6 +54,7 @@ def hace_un_ano(serie, mes):
         v = serie.get(f"{i // 12}-{i % 12 + 1:02d}")
         if v is not None: return v
 
+CRUDO = {}
 MOTIVOS = Counter()
 def no(m): MOTIVOS[m] += 1
 
@@ -97,7 +107,7 @@ def main():
         except Exception as e: fallos.append(f"{s}:{type(e).__name__}"); return None
     with ThreadPoolExecutor(3) as ex: r = [x for x in ex.map(prueba, uni) if x]
     print(len(uni), "miradas,", len(fallos), "con fallo,", len(r), "pasan;", " ".join(fallos[:25]), dict(MOTIVOS))
-    c = cuentas("MASS"); print({k: v for k, v in c.items()})
+    c = CRUDO; print({k: list(v) for k, v in c.items()}) ; c = cuentas("MASS"); print({k: v for k, v in c.items()})
     if not r: sys.exit("Nadie pasa: se queda el radar anterior")
     if len(fallos) > len(uni) / 3: sys.exit("Demasiados fallos: se queda el radar anterior")
     antes = {e["id"]: e for e in prev.get("empresas", [])}
