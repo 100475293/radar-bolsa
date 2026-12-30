@@ -1,5 +1,6 @@
 """Busca empresas nicho aplicando los cinco filtros a cuentas públicas. Escribe data/radar.json."""
 import json, sys, urllib.parse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from actualizar import AHORA, AN, HOY, RAIZ, baja, intenta, precio
@@ -44,16 +45,19 @@ def hace_un_ano(serie, mes):
         v = serie.get(f"{i // 12}-{i % 12 + 1:02d}")
         if v is not None: return v
 
+MOTIVOS = Counter()
+def no(m): MOTIVOS[m] += 1
+
 def evalua(s):
     c = cuentas(s); v = c["TotalRevenue"]
-    if not v: return None
+    if not v: return no("sin ventas trimestrales")
     mes = max(v); ant = hace_un_ano(v, mes)
     meses = (AHORA.year - int(mes[:4])) * 12 + AHORA.month - int(mes[5:])
-    if not ant or ant <= 0 or v[mes] <= 0 or meses > 7: return None
+    if not ant or ant <= 0 or v[mes] <= 0 or meses > 7: return no(f"sin comparación anual ({len(v)} trim.)")
     crece = (v[mes] / ant - 1) * 100
-    if crece < 25: return None
+    if crece < 25: return no("crece poco")
     margen = c["GrossProfit"].get(mes); margen = margen / v[mes] * 100 if margen is not None else None
-    if v[mes] < 5e6 or margen is None or margen < 20: return None
+    if v[mes] < 5e6 or margen is None or margen < 20: return no("ventas o margen bajos")
     gw = c["Goodwill"]; g1, g0 = gw.get(mes), hace_un_ano(gw, mes)
     if g1 and g0 is None and len(gw) < 4: compra = None
     else: compra = (g1 or 0) - (g0 or 0) > .05 * ant * 4
@@ -67,9 +71,9 @@ def evalua(s):
     a1, a0 = c["DilutedAverageShares"].get(mes), hace_un_ano(c["DilutedAverageShares"], mes)
     dil = (a1 / a0 - 1) * 100 if a1 and a0 else None
     f4 = "duda" if dil is None or 8 < dil <= 15 else "si" if dil <= 8 else "no"
-    if "no" in (f3, f4): return None
+    if "no" in (f3, f4): return no("sin caja" if f3 == "no" else "emite acciones")
     p = precio(s)
-    if p["a1"] >= 300 or p["p"] < 1 or (a1 and not 5e7 < a1 * p["p"] < 1e10): return None
+    if p["a1"] >= 300 or p["p"] < 1 or (a1 and not 5e7 < a1 * p["p"] < 1e10): return no("precio o tamaño")
     s5 = [f1, "si", f3, f4, "si"]
     pts = 20 * s5.count("si") + min(crece, 100) / 4 + min(margen, 80) / 8 + (5 if anual and anual > 0 else 0) - max(0, p["m1"] - 30) / 5
     return {"id": s, "s": s5, "pts": round(pts, 1), "mes": mes, "ventas": v[mes], "crece": round(crece, 1), "margen": round(margen, 1),
@@ -92,7 +96,9 @@ def main():
         try: return evalua(s)
         except Exception as e: fallos.append(f"{s}:{type(e).__name__}"); return None
     with ThreadPoolExecutor(3) as ex: r = [x for x in ex.map(prueba, uni) if x]
-    print(len(uni), "miradas,", len(fallos), "con fallo,", len(r), "pasan;", " ".join(fallos[:25]))
+    print(len(uni), "miradas,", len(fallos), "con fallo,", len(r), "pasan;", " ".join(fallos[:25]), dict(MOTIVOS))
+    c = cuentas("MASS"); print({k: v for k, v in c.items()})
+    if not r: sys.exit("Nadie pasa: se queda el radar anterior")
     if len(fallos) > len(uni) / 3: sys.exit("Demasiados fallos: se queda el radar anterior")
     antes = {e["id"]: e for e in prev.get("empresas", [])}
     top = []
