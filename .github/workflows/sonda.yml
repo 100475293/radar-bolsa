@@ -1,0 +1,16 @@
+name: Sonda
+on:
+  push:
+    paths: [".github/workflows/sonda.yml"]
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="radar-bolsa 100475293@users.noreply.github.com"
+          curl -s -o /dev/null -w "web %{http_code}\n" https://100475293.github.io/radar-bolsa/
+          curl -s -o /dev/null -w "raw %{http_code}\n" https://raw.githubusercontent.com/100475293/radar-bolsa/main/data/datos.json
+          for q in Revenues/USD/CY2026Q3 RevenueFromContractWithCustomerExcludingAssessedTax/USD/CY2026Q3 RevenueFromContractWithCustomerExcludingAssessedTax/USD/CY2025Q3 CashAndCashEquivalentsAtCarryingValue/USD/CY2026Q3I OperatingIncomeLoss/USD/CY2026Q3 GrossProfit/USD/CY2026Q3 Goodwill/USD/CY2026Q3I WeightedAverageNumberOfDilutedSharesOutstanding/shares/CY2026Q3; do
+            curl -s --compressed -A "$UA" "https://data.sec.gov/api/xbrl/frames/us-gaap/$q.json" -o f.json -w "$q %{http_code} "; python3 -c "import json;d=json.load(open('f.json'));print(d['pts'],d['data'][0])" || head -c 200 f.json; sleep 0.3; done
+          curl -s --compressed -A "$UA" https://www.sec.gov/files/company_tickers_exchange.json | head -c 200
+          curl -s --compressed -A "$UA" https://data.sec.gov/submissions/CIK0001555279.json | python3 -c "import json,sys;d=json.load(sys.stdin);print({k:d[k] for k in ('sic','sicDescription','tickers','exchanges','stateOfIncorporation')})"
