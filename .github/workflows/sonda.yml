@@ -6,11 +6,11 @@ jobs:
   s:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          UA="radar-bolsa 100475293@users.noreply.github.com"
-          curl -s -o /dev/null -w "web %{http_code}\n" https://100475293.github.io/radar-bolsa/
-          curl -s -o /dev/null -w "raw %{http_code}\n" https://raw.githubusercontent.com/100475293/radar-bolsa/main/data/datos.json
-          for q in Revenues/USD/CY2026Q3 RevenueFromContractWithCustomerExcludingAssessedTax/USD/CY2026Q3 RevenueFromContractWithCustomerExcludingAssessedTax/USD/CY2025Q3 CashAndCashEquivalentsAtCarryingValue/USD/CY2026Q3I OperatingIncomeLoss/USD/CY2026Q3 GrossProfit/USD/CY2026Q3 Goodwill/USD/CY2026Q3I WeightedAverageNumberOfDilutedSharesOutstanding/shares/CY2026Q3; do
-            curl -s --compressed -A "$UA" "https://data.sec.gov/api/xbrl/frames/us-gaap/$q.json" -o f.json -w "$q %{http_code} "; python3 -c "import json;d=json.load(open('f.json'));print(d['pts'],d['data'][0])" || head -c 200 f.json; sleep 0.3; done
-          curl -s --compressed -A "$UA" https://www.sec.gov/files/company_tickers_exchange.json | head -c 200
-          curl -s --compressed -A "$UA" https://data.sec.gov/submissions/CIK0001555279.json | python3 -c "import json,sys;d=json.load(sys.stdin);print({k:d[k] for k in ('sic','sicDescription','tickers','exchanges','stateOfIncorporation')})"
+          cd scripts && python3 - <<'P'
+          from actualizar import baja
+          for n,url in {"cuentas":"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MASS?symbol=MASS&type=quarterlyTotalRevenue,quarterlyGoodwill,quarterlyCashCashEquivalentsAndShortTermInvestments,quarterlyDilutedAverageShares,quarterlyOperatingCashFlow&period1=1700000000&period2=1800000000","lista":"https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=growth_technology_stocks&count=3"}.items():
+              try: r=baja(url); print("R2",n,len(r),r[:330])
+              except Exception as e: print("R2",n,"ERR",e)
+          P
