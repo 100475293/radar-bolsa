@@ -22,6 +22,9 @@ jobs:
       - name: Buscar empresas nicho
         continue-on-error: true
         run: python3 scripts/buscar.py ${{ github.event_name != 'schedule' && '--ya' || '' }}
+      - name: Avisar de novedades
+        continue-on-error: true
+        run: python3 scripts/avisar.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

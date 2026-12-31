@@ -50,6 +50,7 @@ details.f>summary{list-style:none;cursor:pointer;padding:1rem 1.1rem;display:gri
 summary::-webkit-details-marker{display:none}
 .lec{grid-column:1/-1}
 .ver{font-weight:600;grid-column:1/-1;font-size:.95rem} .estudiar{color:var(--sube)} .esperar{color:var(--ambar)} .pasar{color:var(--baja)}
+.ir{all:unset;cursor:pointer;color:var(--azul);font-weight:600;font-size:.9rem;padding:.35rem 0} .ir:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
 .mas{grid-column:1/-1;color:var(--azul);font-weight:600;font-size:.9rem} details[open] .mas::before{content:"Cerrar"} details:not([open]) .mas::before{content:"Ver los datos"}
 .cu{padding:0 1.1rem 1.2rem}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.9rem 1.2rem;margin:.4rem 0 1.1rem;padding:1rem 0;border-block:1px solid var(--linea)}
@@ -130,19 +131,21 @@ function auto(e){const mia=A.radar.some(x=>x.id==e.id),p=e.p,m=p.mon,T={si:'Cump
   h('h4',{},'Filtros'),h('ul.chk',{},e.s.map((x,i)=>h('li',{},h('b.p',{},T[x]),h('span.p',{},F[i])))),
   h('p.p',{},'Para investigar: ',enl('cuentas y a qué se dedica','https://finance.yahoo.com/quote/'+encodeURIComponent(e.id)+'/profile'),', ',enl('noticias','https://news.google.com/search?q='+encodeURIComponent('"'+e.n+'"')),'.'));
  return h('details.f',{},s,c)}
-let D,A,R;
+let D,A,R,N;
+function novedades(){const l=(N&&N.lista)||[];return [h('h2',{},'Novedades en tus empresas'),l.length?h('ul.claves',{},l.map(x=>{const b=h('button.ir',{type:'button'},'Verla en '+(x.en=='recs'?'Recomendaciones':'el radar'));b.onclick=()=>ir($('t-'+x.en),1);
+ return h('li',{},h('span.p.'+(x.tipo=='mirar'?'estudiar':'esperar'),{},h('b',{},x.tipo=='mirar'?'Para estudiar':'Cuidado')),h('h3',{},x.n+' '+x.t),h('p',{},x.x),x.t=='sale del radar'?null:b)})):h('p.s',{},'Hoy no hay nada nuevo en el radar ni en las recomendaciones. Es lo normal la mayoría de días.')]}
 async function lee(f){const l=[f+'?'+Date.now()];const u=location.hostname.match(/^(.+)\.github\.io$/);if(u)l.push(`https://raw.githubusercontent.com/${u[1]}/${location.pathname.split('/')[1]}/main/${f}`);
  const r=(await Promise.all(l.map(x=>fetch(x).then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean);if(!r.length)throw 0;return r.sort((a,b)=>(b.hecho||b.fecha).localeCompare(a.hecho||a.fecha))[0]}
 function pinta(){const f=fd(D.dia);$('fecha').textContent=f[0].toUpperCase()+f.slice(1);$('sub').textContent='Última sesión cerrada en Wall Street. Actualizado el '+corta(D.hecho)+' a las '+D.hecho.slice(11,16)+'.';
  const h1=(Date.now()-new Date(D.hecho))/36e5;if(h1>40){$('aviso').hidden=false;$('aviso').textContent='Estos datos tienen más de un día. La actualización de la mañana no ha funcionado.'}
  const fresco=A.resumen.dia>=D.dia;
  const mov=h('ul.claves',{},D.movimientos.map(s=>{const x=fila(s);return h('li',{},h('h3',{},x.n+' ',h('span.num.'+col(x.w),{},x.t)),h('p',{},(POR[s]||[])[x.w>0?0:1]||'Es de lo que más se ha salido de su movimiento habitual. Busca el motivo en los titulares.'))}));
- $('ayer').append(h('div.dos',{},h('div',{},h('h2',{},'Cómo cerró todo'),barras(D.mercado),h('h2',{},'Por sectores'),barras(D.sectores)),
+ $('ayer').append(h('div',{},novedades()),h('div.dos',{},h('div',{},h('h2',{},'Cómo cerró todo'),barras(D.mercado),h('h2',{},'Por sectores'),barras(D.sectores)),
   h('div',{},fresco?[h('h2',{},'Las tres cosas que pasaron'),escrito()]:[h('h2',{},'Lo que se salió de lo normal'),mov])),
   h('h2',{},'Titulares del '+fd(D.noticias_dia,{day:'numeric',month:'long'})),
   h('ul.tit',{},D.noticias.map(n=>{const a=enl('',n.u);a.append(h('b',{},n.t),h('span.s.p',{},n.m.join(', ')));return h('li',{},a)})));
  if(!fresco)$('ayer').append(h('details.f',{style:'margin-top:2rem'},h('summary',{},h('h3',{},'Último resumen escrito'),h('span.s.p',{},corta(A.resumen.dia)),h('span.mas')),h('div.cu',{},escrito())));
- if(R)$('radar').append(h('h2',{},'Las mejores ahora mismo'),h('p',{},'Un buscador revisa cada tres días '+R.miradas+' empresas de tecnología especializada y se queda con las '+R.empresas.length+' que mejor pasan los filtros. '+R.pasan+' los han pasado esta vez.'),h('p.s.p',{},'Búsqueda del '+corta(R.hecho)+'. Es una criba con números: no comprueba, por ejemplo, de cuántos clientes depende cada una.'),h('br'),...R.empresas.map(auto),
+ if(R)$('radar').append(h('h2',{},'Las mejores ahora mismo'),h('p',{},'Un buscador revisa cada día '+R.miradas+' empresas de tecnología especializada y se queda con las '+R.empresas.length+' que mejor pasan los filtros. '+R.pasan+' los han pasado esta vez.'),h('p.s.p',{},'Búsqueda del '+corta(R.hecho)+'. Es una criba con números: no comprueba, por ejemplo, de cuántos clientes depende cada una.'),h('br'),...R.empresas.map(auto),
   R.salen.length?h('details.f',{},h('summary',{},h('h3',{},'Han salido de la lista'),h('span'),h('span.mas')),h('div.cu',{},h('ul',{},R.salen.map(x=>h('li',{},h('b',{},x.n),' ('+corta(x.f)+'). '+x.x))))):'');
  $('radar').append(h('h2',{},'Con análisis escrito'),h('p',{},'Estas las he estudiado una a una. Son del '+corta(A.fecha)+', salvo las que indican otra fecha.'),h('br'),...A.radar.map(e=>ficha(e,'radar')),
   h('h2',{},'Miradas y descartadas'),h('ul.claves',{},A.descartadas.map(x=>h('li',{},h('h3',{},x[0]),h('p',{},x[1])))));
@@ -153,7 +156,7 @@ function pinta(){const f=fd(D.dia);$('fecha').textContent=f[0].toUpperCase()+f.s
 const tabs=[...document.querySelectorAll('nav button')];
 function ir(b,foco){tabs.forEach(t=>{const s=t==b;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;$(t.getAttribute('aria-controls')).hidden=!s});scrollTo(0,0);history.replaceState(null,'','#'+b.getAttribute('aria-controls'));if(foco)b.focus()}
 tabs.forEach((b,i)=>{b.onclick=()=>ir(b);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)ir(tabs[(i+d+3)%3],1)}});
-Promise.all([lee('data/datos.json'),lee('data/analisis.json'),lee('data/radar.json').catch(()=>null)]).then(([d,a,r])=>{D=d;A=a;R=r;pinta();const t=tabs.find(b=>'#'+b.getAttribute('aria-controls')==location.hash);if(t)ir(t)}).catch(e=>{console.error(e);$('fecha').textContent='No se han podido cargar los datos';$('sub').textContent='Comprueba la conexión y vuelve a abrir la página.'});
+Promise.all([lee('data/datos.json'),lee('data/analisis.json'),lee('data/radar.json').catch(()=>null),lee('data/avisos.json').catch(()=>null)]).then(([d,a,r,n])=>{D=d;A=a;R=r;N=n;pinta();const t=tabs.find(b=>'#'+b.getAttribute('aria-controls')==location.hash);if(t)ir(t)}).catch(e=>{console.error(e);$('fecha').textContent='No se han podido cargar los datos';$('sub').textContent='Comprueba la conexión y vuelve a abrir la página.'});
 </script>
 </body>
 </html>

@@ -6,7 +6,7 @@ from datetime import datetime
 from actualizar import AHORA, AN, HOY, RAIZ, baja, intenta, precio
 
 SALIDA = RAIZ / "data/radar.json"
-CADA_DIAS, CUANTAS = 3, 8
+CADA_DIAS, CUANTAS = 1, 8
 LISTAS = ["growth_technology_stocks", "small_cap_gainers", "aggressive_small_caps", "undervalued_growth_stocks"]
 # Lista de partida: tecnología especializada. Se amplía sola con las listas públicas de arriba.
 SEMILLA = """OSS MASS GUER IONQ RGTI QBTS QUBT RKLB LUNR RDW PL BKSY SPIR ASTS KTOS AVAV ONDS RCAT UMAC POET LITE AAOI COHR
@@ -116,10 +116,12 @@ def main():
     for e in sorted(r, key=lambda e: -e["pts"]):
         q = intenta(quien, e["id"]) or {"n": e["id"], "i": ""}
         if any(f in q["i"] for f in FUERA): continue
-        e.update(n=q["n"], q=SECTOR.get(q["i"], q["i"]), alta=antes.get(e["id"], {}).get("alta", HOY)); top.append(e)
+        e.update(n=q["n"], q=SECTOR.get(q["i"], q["i"]), alta=antes.get(e["id"], {}).get("alta", HOY))
+        a = antes.get(e["id"])
+        e["cuentas_f"] = None if not a else HOY if a["mes"] != e["mes"] else a.get("cuentas_f"); top.append(e)
         if len(top) == CUANTAS: break
     ids = {e["id"] for e in top}; pasan = {e["id"] for e in r}
-    salen = [{"n": e["n"], "f": HOY, "x": "Sigue pasando los filtros, pero hay otras mejores." if i in pasan else "Ya no pasa los filtros."} for i, e in antes.items() if i not in ids]
+    salen = [{"id": i, "n": e["n"], "f": HOY, "x": "Sigue pasando los filtros, pero hay otras mejores." if i in pasan else "Ya no pasa los filtros."} for i, e in antes.items() if i not in ids]
     SALIDA.write_text(json.dumps({"hecho": AHORA.isoformat(timespec="minutes"), "miradas": len(uni) - len(fallos), "pasan": len(r), "empresas": top,
                                   "salen": (salen + prev.get("salen", []))[:10]}, ensure_ascii=False, separators=(",", ":")))
     for e in top: print(e["id"], e["n"], "|", e["q"], e["pts"], e["s"], e["mes"], e["ventas"], e["crece"], e["margen"], e["caja"], e["anual"], e["dil"], e["p"]["m1"], e["p"]["a1"], round((e["vale"] or 0)/1e6))
