@@ -1,54 +1,586 @@
 {
- "fecha":"2026-12-29","base":"2026-12-28",
- "resumen":{"dia":"2026-12-28","puntos":[
-  {"t":"EE. UU. ataca Cuba y la bolsa apenas se inmuta","x":"El S&P 500 cerró con un 0,2% menos tras caer hasta un 0,7% al abrir. Sufrieron sobre todo cruceros y aerolíneas. El petróleo subió un momento y se desinfló: Cuba no exporta crudo.","m":"¿Qué sectores caen siempre que hay tensión militar?","f":[["TheStreet","https://pro.thestreet.com/stock-market-today/2026-12-28"],["The Boston Report","https://thebostonreport.com/2026/12/28/stocks-oil-bonds-december-28-2026-cuba-strike"]]},
-  {"t":"Luz verde a la ley que limita los chips de IA para China","x":"Trump dejará que entre en vigor sin firmarla. Los chips empezaron mal el lunes, pero el sector acabó con una ligera subida.","m":"¿Cuánto vende en China cada fabricante? En ASML ronda el 20%.","f":[["Investing.com en Yahoo","https://finance.yahoo.com/technology/articles/chip-shares-fall-strict-u-115939938.html"]]},
-  {"t":"El bono de EE. UU. a 10 años supera el 5%","x":"Cerró en el 5,04% y el mercado espera más subidas de tipos. Si la deuda segura paga tanto, cuesta más justificar acciones caras.","m":"¿Qué empresas dependen de beneficios que aún tardarán años en llegar?","f":[["Eurasia Business News","https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/"]]}]},
- "entorno":"Con el bono de EE. UU. por encima del 5% y tipos que podrían seguir subiendo, el mercado perdona menos. Por eso aquí pesan más la caja y los beneficios reales que las promesas.",
- "recomendaciones":[
-  {"id":"GOOGL","n":"Alphabet","q":"Google, YouTube y la nube","v":"estudiar","l":"El negocio va muy bien y el precio está por debajo de lo habitual. La duda es si el gasto en IA acabará siendo rentable.",
-   "d":[["Ingresos, 3T","+25%"],["Nube, 3T","+103%"],["PER previsto","19 a 21"],["Caja libre, 3T","−9.100 M$"]],
-   "a":["La nube duplica ingresos con un margen operativo del 36%.","El PER actual, de 15, queda muy por debajo de su mediana de cinco años, 23,5."],
-   "c":["Ese PER de 15 está inflado por ganancias puntuales de inversiones. El previsto es más fiable.","Invirtió 51.400 M$ en un trimestre, más de lo que generó, y frenó las recompras.","El beneficio ajustado, 2,67 $ por acción, quedó por debajo de los 3,02 $ esperados."],
-   "k":"La nube se frena y la caja libre sigue en negativo otros dos trimestres.",
-   "f":[["Resultados oficiales","https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm"],["InsiderFinance","https://www.insiderfinance.io/news/alphabet-q3-2026-earnings-show-cloud-strength-profit-gap"],["GuruFocus, precio","https://www.gurufocus.com/news/9273644/alphabet-googl-down-09-but-still-overvalued"],["24/7 Wall St., PER","https://247wallst.com/investing/2026/12/19/alphabet-stock-is-30-off-its-high-near-its-cheapest-p-e-in-a-decade-buy-the-dip/"]]},
-  {"id":"ASML.AS","n":"ASML","q":"Máquinas para fabricar chips avanzados","v":"esperar","l":"Tiene más demanda de la que puede fabricar, pero cotiza cara y Washington puede recortarle China.",
-   "d":[["Ventas 2026, previsión","44.000 a 45.000 M€"],["Frente a 2025","+36% aprox."],["PER, octubre","51 a 55"],["Peso de China","20% aprox."]],
-   "a":["La dirección dice que la demanda superará a la oferta al menos hasta 2028.","Margen bruto del 57,5% y tres mejoras de previsión en el año."],
-   "c":["Con un PER por encima de 50, cualquier tropiezo se paga.","La ley MATCH podría limitar sus ventas y su servicio técnico en China."],
-   "k":"En los resultados de finales de enero, un margen previsto para 2027 mejor de lo esperado inclinaría la balanza a favor. Un recorte de China, en contra.",
-   "f":[["Resultados oficiales","https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm"],["Análisis de demanda","https://mystockresearch.substack.com/p/q3-2026-earnings-update-is-asml-a"],["Valoración","https://for.you.com/posts/asml-q3-earnings-beat-as-ai-demand-outruns-supply-through-e5054dcf"],["China","https://www.vlsi.kr/en/asml-euv-duv-capacity-china-bull-bear-en/"]]},
-  {"id":"MA","n":"Mastercard","q":"Red mundial de pagos","v":"esperar","l":"Es la más estable de la lista, pero está en máximos y a su precio habitual. No hay descuento.",
-   "d":[["Ingresos, 3T","+14%"],["Beneficio por acción","5,31 $ (se esperaban 5,16 $)"],["PER previsto","29"],["PER actual","35,7"]],
-   "a":["Crece a doble dígito y bate previsiones con regularidad.","Los servicios añadidos crecen un 19%, más que la red de pagos."],
-   "c":["Cotiza junto a su máximo del último año.","Las stablecoins y los límites a las comisiones amenazan su negocio.","No he encontrado cuánto ingresa por los pagos con agentes de IA."],
-   "k":"El 28 de enero presenta resultados. Un crecimiento por debajo del 10% cambiaría la lectura a peor.",
-   "f":[["Resultados oficiales","https://www.sec.gov/Archives/edgar/data/0001141391/000114139126000122/ma09302026-exx991xearnings.htm"],["Previsiones batidas","https://www.investing.com/news/transcripts/earnings-call-transcript-mastercard-tops-q3-2026-estimates-as-stock-nears-high-93CH-4984235"],["Valoración","https://www.gurufocus.com/news/9273668/mastercard-ma-falls-05-gf-score-92100"]]},
-  {"id":"NVDA","n":"Nvidia","q":"Chips para inteligencia artificial","v":"pasar","l":"Parece regalada, pero la empresa admite fallos serios en sus controles contables. Hasta que se aclaren, me fío menos de los números que la hacen parecer barata.",
-   "d":[["Ingresos, 3T","+103%"],["PER previsto","9 aprox."],["Beneficio por acción","2,68 $ (se esperaban 2,47 $)"],["Rating de S&P","AA−, perspectiva negativa"]],
-   "a":["Duplica ingresos con un margen bruto del 75%.","Muy pocas empresas de su tamaño cotizan a un múltiplo tan bajo."],
-   "c":["Su consejero delegado, Jensen Huang, dimitió en noviembre por incumplir el código de conducta.","La propia empresa comunicó a la SEC debilidades importantes en su control financiero.","Se investiga si hubo infracciones de las normas de exportación."],
-   "k":"Que termine la investigación sin corregir cuentas pasadas y se nombre un consejero delegado definitivo.",
-   "f":[["Resultados oficiales","https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"],["Aviso a la SEC","https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000095/q3fy27nt10-q.htm"],["Dimisión","https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000100/nvda-20261207.htm"],["Valoración","https://finance.yahoo.com/markets/stocks/articles/nvidia-biggest-bargain-stock-market-153303750.html"]]}],
- "filtros":["Ingresos +25% sin contar compras de empresas","Clientes o pedidos reales","Caja para al menos dos años","No emite acciones sin parar","No ha subido ya un 300% en un año"],
- "radar":[
-  {"id":"MASS","n":"908 Devices","q":"Aparatos de mano que identifican sustancias químicas, para policía, ejército y aduanas","s":["duda","si","si","duda","si"],"l":"La más equilibrada del radar: ventas récord, 99 M$ en caja y sin deuda. Falta ver cuánto crece por sí sola.",
-   "d":[["Ingresos, 3T","19,0 M$ (+35%)"],["Previsión 2026","+22% a +25%"],["Caja","99,1 M$, sin deuda"],["Pérdida, 3T","4,6 M$"]],"r":"Parte del crecimiento viene de comprar NIRLab y la empresa no dice cuánta. Depende de pedidos públicos, que llegan a tirones.",
-   "f":[["Resultados oficiales","https://www.sec.gov/Archives/edgar/data/0001555279/000110465926124772/mass-ex99d1.htm"],["Riesgos y precio","https://tickeron.com/ticker/MASS/"]]},
-  {"id":"OSS","n":"One Stop Systems","q":"Ordenadores blindados para usar IA en aviones, vehículos militares y hospitales","s":["si","si","duda","no","si"],"l":"Crece sin compras y ha subido previsiones, pero acaba de gastarse en una adquisición tanto como la caja que tenía en septiembre.",
-   "d":[["Ingresos, 3T","12,6 M$ (+35,9%)"],["Previsión 2026","+40% aprox."],["Pedidos por cada $ vendido","1,46 $"],["Caja, septiembre","18,9 M$"]],"r":"En diciembre pagó 19 M$ y unos 2,6 millones de acciones por otra empresa, cerca de un 10% más de acciones. Es muy volátil: en un año se ha movido entre 3,80 $ y 20,88 $.",
-   "f":[["Resultados oficiales","https://www.sec.gov/Archives/edgar/data/0001394056/000119312526435175/oss-ex99_1.htm"],["Compra y precio","https://massive.com/quote/oss"]]},
-  {"id":"GUER","n":"Guerrilla RF","q":"Chips de radiofrecuencia para defensa, drones y coches","s":["si","si","si","no","duda"],"l":"El negocio más llamativo, pero llega tarde quien mire ahora: se ha multiplicado por cuatro en un año y casi ha doblado sus acciones.",
-   "d":[["Ingresos, 3T","10,1 M$ (+61%)"],["Defensa y espacio","+259%"],["Margen bruto","71,7%"],["Pedidos pendientes","16,2 M$"]],"r":"Pasó de 10,8 a 21 millones de acciones entre septiembre y diciembre. En diciembre vendió acciones nuevas a 6,50 $, por debajo del mercado.",
-   "f":[["Resultados oficiales","https://www.sec.gov/Archives/edgar/data/0001832487/000143774926034281/ex_1035104.htm"],["Ampliación","https://wiseek.ai/ticker/guer/guerrilla-rf-prices-follow-on-at-6-50-share-for-16-25m-gross-proceeds-000143774926038931/"],["Acciones actuales","https://www.morningstar.com/stocks/xnas/guer/quote"]]},
-  {"id":"JEN.DE","n":"Jenoptik","q":"Óptica y láser alemanes para fabricar chips","s":["no","si","si","duda","duda"],"l":"No es un cohete, es una empresa rentable con pedidos disparados. Si se convierten en ventas, 2027 puede ser su año bueno.",
-   "d":[["Pedidos, 9 meses","+41,4%"],["Ventas, 9 meses","+6,7%"],["Cartera pendiente","903 M€"],["Beneficio por acción","1,28 € (+60%)"]],"r":"La dirección avisa de que el margen del tercer trimestre no se debe extrapolar, y no ha subido la previsión de ventas.",
-   "f":[["Resumen de resultados","https://www.investing.com/news/company-news/jenoptik-q3-2026-slides-order-intake-surges-41-margin-outlook-raised-93CH-5014698"]]},
-  {"id":"IONQ","n":"IonQ","q":"Ordenadores cuánticos","s":["duda","si","si","no","si"],"l":"La cuántica con más ventas de las que he mirado, pero pagas unas 40 veces lo que ingresa. Es una apuesta por el futuro, no por el negocio de hoy.",
-   "d":[["Ingresos, 3T","173,8 M$ (+336%)"],["Cartera de pedidos","1.200 M$"],["Caja","1.700 M$"],["Precio entre ventas","40"]],"r":"Casi la mitad de los ingresos del trimestre vino de SkyWater, que ha comprado. Las acciones pasaron de 367 a 465 millones en 2026.",
-   "f":[["Resultados oficiales","https://www.sec.gov/Archives/edgar/data/0001824920/000119312526449779/ionq-ex99_1.htm"],["Crecimiento propio","https://www.tikr.com/blog/quantum-computing-inc-is-down-46-in-2026-and-worth-less-than-its-cash-and-investments-time-to-load-up"],["Valoración","https://admiralmarkets.com/education/articles/shares/ionq-stock"]]},
-  {"id":"DNR.MI","n":"De Nora","q":"Electrodos industriales y tratamiento de agua","s":["no","si","si","duda","si"],"l":"Sólida y a un precio razonable, pero ahora mismo no crece. Encaja como empresa tranquila, no como nicho explosivo.",
-   "d":[["Pedidos, 9 meses","+30%"],["Ventas propias","Estables"],["Cartera pendiente","723 M€"],["PER","15 a 16"]],"r":"Los pedidos llevan meses subiendo sin que se note en las ventas. Parte de la cartera viene de la compra de IWS.",
-   "f":[["Resultados oficiales","https://denora.com/en/newsroom/press-releases/2026/the-board-approves-the-consolidated-results-for-the-first-nine-months-of-2026"],["Pedidos","https://za.investing.com/news/stock-market-news/de-nora-9m-2026-slides-order-surge-drives-backlog-to-723m-93CH-4551207"],["Valoración","https://www.evaluation.it/societa/industrie-de-nora"]]}],
- "descartadas":[["POET Technologies","Ingresa 1 M$ al trimestre y pierde 7,6 M$."],["Quantum Computing Inc.","Su récord de ingresos viene casi todo de empresas compradas, con un margen bruto del 4,5%."],["Filtronic","Las ventas no crecen y SpaceX supone el 68%."]]
+ "fecha": "2026-12-29",
+ "base": "2026-12-28",
+ "resumen": {
+  "dia": "2026-12-28",
+  "puntos": [
+   {
+    "t": "EE. UU. ataca Cuba y la bolsa apenas se inmuta",
+    "x": "El S&P 500 cerró con un 0,2% menos tras caer hasta un 0,7% al abrir. Sufrieron sobre todo cruceros y aerolíneas. El petróleo subió un momento y se desinfló: Cuba no exporta crudo.",
+    "m": "¿Qué sectores caen siempre que hay tensión militar?",
+    "f": [
+     [
+      "TheStreet",
+      "https://pro.thestreet.com/stock-market-today/2026-12-28"
+     ],
+     [
+      "The Boston Report",
+      "https://thebostonreport.com/2026/12/28/stocks-oil-bonds-december-28-2026-cuba-strike"
+     ]
+    ]
+   },
+   {
+    "t": "Luz verde a la ley que limita los chips de IA para China",
+    "x": "Trump dejará que entre en vigor sin firmarla. Los chips empezaron mal el lunes, pero el sector acabó con una ligera subida.",
+    "m": "¿Cuánto vende en China cada fabricante? En ASML ronda el 20%.",
+    "f": [
+     [
+      "Investing.com en Yahoo",
+      "https://finance.yahoo.com/technology/articles/chip-shares-fall-strict-u-115939938.html"
+     ]
+    ]
+   },
+   {
+    "t": "El bono de EE. UU. a 10 años supera el 5%",
+    "x": "Cerró en el 5,04% y el mercado espera más subidas de tipos. Si la deuda segura paga tanto, cuesta más justificar acciones caras.",
+    "m": "¿Qué empresas dependen de beneficios que aún tardarán años en llegar?",
+    "f": [
+     [
+      "Eurasia Business News",
+      "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/"
+     ]
+    ]
+   }
+  ]
+ },
+ "entorno": "Con el bono de EE. UU. por encima del 5% y tipos que podrían seguir subiendo, el mercado perdona menos. Por eso aquí pesan más la caja y los beneficios reales que las promesas.",
+ "recomendaciones": [
+  {
+   "id": "GOOGL",
+   "n": "Alphabet",
+   "q": "Google, YouTube y la nube",
+   "v": "estudiar",
+   "l": "El negocio va muy bien y el precio está por debajo de lo habitual. La duda es si el gasto en IA acabará siendo rentable.",
+   "d": [
+    [
+     "Ingresos, 3T",
+     "+25%"
+    ],
+    [
+     "Nube, 3T",
+     "+103%"
+    ],
+    [
+     "PER previsto",
+     "19 a 21"
+    ],
+    [
+     "Caja libre, 3T",
+     "−9.100 M$"
+    ]
+   ],
+   "a": [
+    "La nube duplica ingresos con un margen operativo del 36%.",
+    "El PER actual, de 15, queda muy por debajo de su mediana de cinco años, 23,5."
+   ],
+   "c": [
+    "Ese PER de 15 está inflado por ganancias puntuales de inversiones. El previsto es más fiable.",
+    "Invirtió 51.400 M$ en un trimestre, más de lo que generó, y frenó las recompras.",
+    "El beneficio ajustado, 2,67 $ por acción, quedó por debajo de los 3,02 $ esperados."
+   ],
+   "k": "La nube se frena y la caja libre sigue en negativo otros dos trimestres.",
+   "f": [
+    [
+     "Resultados oficiales",
+     "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm"
+    ],
+    [
+     "InsiderFinance",
+     "https://www.insiderfinance.io/news/alphabet-q3-2026-earnings-show-cloud-strength-profit-gap"
+    ],
+    [
+     "GuruFocus, precio",
+     "https://www.gurufocus.com/news/9273644/alphabet-googl-down-09-but-still-overvalued"
+    ],
+    [
+     "24/7 Wall St., PER",
+     "https://247wallst.com/investing/2026/12/19/alphabet-stock-is-30-off-its-high-near-its-cheapest-p-e-in-a-decade-buy-the-dip/"
+    ]
+   ]
+  },
+  {
+   "id": "ASML.AS",
+   "n": "ASML",
+   "q": "Máquinas para fabricar chips avanzados",
+   "v": "esperar",
+   "l": "Tiene más demanda de la que puede fabricar, pero cotiza cara y Washington puede recortarle China.",
+   "d": [
+    [
+     "Ventas 2026, previsión",
+     "44.000 a 45.000 M€"
+    ],
+    [
+     "Frente a 2025",
+     "+36% aprox."
+    ],
+    [
+     "PER, octubre",
+     "51 a 55"
+    ],
+    [
+     "Peso de China",
+     "20% aprox."
+    ]
+   ],
+   "a": [
+    "La dirección dice que la demanda superará a la oferta al menos hasta 2028.",
+    "Margen bruto del 57,5% y tres mejoras de previsión en el año."
+   ],
+   "c": [
+    "Con un PER por encima de 50, cualquier tropiezo se paga.",
+    "La ley MATCH podría limitar sus ventas y su servicio técnico en China."
+   ],
+   "k": "En los resultados de finales de enero, un margen previsto para 2027 mejor de lo esperado inclinaría la balanza a favor. Un recorte de China, en contra.",
+   "f": [
+    [
+     "Resultados oficiales",
+     "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm"
+    ],
+    [
+     "Análisis de demanda",
+     "https://mystockresearch.substack.com/p/q3-2026-earnings-update-is-asml-a"
+    ],
+    [
+     "Valoración",
+     "https://for.you.com/posts/asml-q3-earnings-beat-as-ai-demand-outruns-supply-through-e5054dcf"
+    ],
+    [
+     "China",
+     "https://www.vlsi.kr/en/asml-euv-duv-capacity-china-bull-bear-en/"
+    ]
+   ]
+  },
+  {
+   "id": "MA",
+   "n": "Mastercard",
+   "q": "Red mundial de pagos",
+   "v": "esperar",
+   "l": "Es la más estable de la lista, pero está en máximos y a su precio habitual. No hay descuento.",
+   "d": [
+    [
+     "Ingresos, 3T",
+     "+14%"
+    ],
+    [
+     "Beneficio por acción",
+     "5,31 $ (se esperaban 5,16 $)"
+    ],
+    [
+     "PER previsto",
+     "29"
+    ],
+    [
+     "PER actual",
+     "35,7"
+    ]
+   ],
+   "a": [
+    "Crece a doble dígito y bate previsiones con regularidad.",
+    "Los servicios añadidos crecen un 19%, más que la red de pagos."
+   ],
+   "c": [
+    "Cotiza junto a su máximo del último año.",
+    "Las stablecoins y los límites a las comisiones amenazan su negocio.",
+    "No he encontrado cuánto ingresa por los pagos con agentes de IA."
+   ],
+   "k": "El 28 de enero presenta resultados. Un crecimiento por debajo del 10% cambiaría la lectura a peor.",
+   "f": [
+    [
+     "Resultados oficiales",
+     "https://www.sec.gov/Archives/edgar/data/0001141391/000114139126000122/ma09302026-exx991xearnings.htm"
+    ],
+    [
+     "Previsiones batidas",
+     "https://www.investing.com/news/transcripts/earnings-call-transcript-mastercard-tops-q3-2026-estimates-as-stock-nears-high-93CH-4984235"
+    ],
+    [
+     "Valoración",
+     "https://www.gurufocus.com/news/9273668/mastercard-ma-falls-05-gf-score-92100"
+    ]
+   ]
+  },
+  {
+   "id": "NVDA",
+   "n": "Nvidia",
+   "q": "Chips para inteligencia artificial",
+   "v": "pasar",
+   "l": "Parece regalada, pero la empresa admite fallos serios en sus controles contables. Hasta que se aclaren, me fío menos de los números que la hacen parecer barata.",
+   "d": [
+    [
+     "Ingresos, 3T",
+     "+103%"
+    ],
+    [
+     "PER previsto",
+     "9 aprox."
+    ],
+    [
+     "Beneficio por acción",
+     "2,68 $ (se esperaban 2,47 $)"
+    ],
+    [
+     "Rating de S&P",
+     "AA−, perspectiva negativa"
+    ]
+   ],
+   "a": [
+    "Duplica ingresos con un margen bruto del 75%.",
+    "Muy pocas empresas de su tamaño cotizan a un múltiplo tan bajo."
+   ],
+   "c": [
+    "Su consejero delegado, Jensen Huang, dimitió en noviembre por incumplir el código de conducta.",
+    "La propia empresa comunicó a la SEC debilidades importantes en su control financiero.",
+    "Se investiga si hubo infracciones de las normas de exportación."
+   ],
+   "k": "Que termine la investigación sin corregir cuentas pasadas y se nombre un consejero delegado definitivo.",
+   "f": [
+    [
+     "Resultados oficiales",
+     "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+    ],
+    [
+     "Aviso a la SEC",
+     "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000095/q3fy27nt10-q.htm"
+    ],
+    [
+     "Dimisión",
+     "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000100/nvda-20261207.htm"
+    ],
+    [
+     "Valoración",
+     "https://finance.yahoo.com/markets/stocks/articles/nvidia-biggest-bargain-stock-market-153303750.html"
+    ]
+   ]
+  }
+ ],
+ "filtros": [
+  "Ingresos +25% sin contar compras de empresas",
+  "Clientes o pedidos reales",
+  "Caja para al menos dos años",
+  "No emite acciones sin parar",
+  "No ha subido ya un 300% en un año"
+ ],
+ "radar": [
+  {
+   "id": "MASS",
+   "n": "908 Devices",
+   "q": "Aparatos de mano que identifican sustancias químicas, para policía, ejército y aduanas",
+   "s": [
+    "duda",
+    "si",
+    "si",
+    "duda",
+    "si"
+   ],
+   "l": "La más equilibrada del radar: ventas récord, 99 M$ en caja y sin deuda. Falta ver cuánto crece por sí sola.",
+   "d": [
+    [
+     "Ingresos, 3T",
+     "19,0 M$ (+35%)"
+    ],
+    [
+     "Previsión 2026",
+     "+22% a +25%"
+    ],
+    [
+     "Caja",
+     "99,1 M$, sin deuda"
+    ],
+    [
+     "Pérdida, 3T",
+     "4,6 M$"
+    ]
+   ],
+   "r": "Parte del crecimiento viene de comprar NIRLab y la empresa no dice cuánta. Depende de pedidos públicos, que llegan a tirones.",
+   "f": [
+    [
+     "Resultados oficiales",
+     "https://www.sec.gov/Archives/edgar/data/0001555279/000110465926124772/mass-ex99d1.htm"
+    ],
+    [
+     "Riesgos y precio",
+     "https://tickeron.com/ticker/MASS/"
+    ]
+   ]
+  },
+  {
+   "id": "INOD",
+   "n": "Innodata",
+   "base": "2026-12-30",
+   "q": "Prepara los datos con los que se entrena la IA de las grandes tecnológicas",
+   "s": [
+    "si",
+    "si",
+    "si",
+    "si",
+    "si"
+   ],
+   "l": "Crece, gana dinero y ha caído mucho, pero dos clientes le dan casi tres cuartas partes de las ventas. Esperaría a sus próximos resultados.",
+   "d": [
+    [
+     "Ingresos, 3T",
+     "95,6 M$ (+53%)"
+    ],
+    [
+     "Previsión 2026",
+     "+42% o más"
+    ],
+    [
+     "Dos mayores clientes",
+     "43% y 31% de las ventas"
+    ],
+    [
+     "Caja, septiembre",
+     "153,7 M$ sin anticipos"
+    ]
+   ],
+   "r": "En octubre un cliente canceló un programa: unos 12 M$ menos de ventas este trimestre y unos 550 despidos. La acción cayó un 25% en un día y hay demandas de accionistas, aún sin resolver. Lo que hay que mirar: si recupera esas ventas antes de abril y si baja el peso de esos dos clientes.",
+   "f": [
+    [
+     "Resultados oficiales",
+     "https://www.sec.gov/Archives/edgar/data/0000903651/000110465926123324/tm2628333d1_ex99-1.htm"
+    ],
+    [
+     "Peso de los clientes",
+     "https://www.sec.gov/Archives/edgar/data/0000903651/000110465926123437/inod-20260930x10q.htm"
+    ],
+    [
+     "Programa cancelado",
+     "https://finance.yahoo.com/markets/stocks/articles/customer-lawsuits-put-innodata-inod-181003488.html"
+    ]
+   ]
+  },
+  {
+   "id": "OSS",
+   "n": "One Stop Systems",
+   "q": "Ordenadores blindados para usar IA en aviones, vehículos militares y hospitales",
+   "s": [
+    "si",
+    "si",
+    "duda",
+    "no",
+    "si"
+   ],
+   "l": "Crece sin compras y ha subido previsiones, pero acaba de gastarse en una adquisición tanto como la caja que tenía en septiembre.",
+   "d": [
+    [
+     "Ingresos, 3T",
+     "12,6 M$ (+35,9%)"
+    ],
+    [
+     "Previsión 2026",
+     "+40% aprox."
+    ],
+    [
+     "Pedidos por cada $ vendido",
+     "1,46 $"
+    ],
+    [
+     "Caja, septiembre",
+     "18,9 M$"
+    ]
+   ],
+   "r": "En diciembre pagó 19 M$ y unos 2,6 millones de acciones por otra empresa, cerca de un 10% más de acciones. Es muy volátil: en un año se ha movido entre 3,80 $ y 20,88 $.",
+   "f": [
+    [
+     "Resultados oficiales",
+     "https://www.sec.gov/Archives/edgar/data/0001394056/000119312526435175/oss-ex99_1.htm"
+    ],
+    [
+     "Compra y precio",
+     "https://massive.com/quote/oss"
+    ]
+   ]
+  },
+  {
+   "id": "GUER",
+   "n": "Guerrilla RF",
+   "q": "Chips de radiofrecuencia para defensa, drones y coches",
+   "s": [
+    "si",
+    "si",
+    "si",
+    "no",
+    "duda"
+   ],
+   "l": "El negocio más llamativo, pero llega tarde quien mire ahora: se ha multiplicado por cuatro en un año y casi ha doblado sus acciones.",
+   "d": [
+    [
+     "Ingresos, 3T",
+     "10,1 M$ (+61%)"
+    ],
+    [
+     "Defensa y espacio",
+     "+259%"
+    ],
+    [
+     "Margen bruto",
+     "71,7%"
+    ],
+    [
+     "Pedidos pendientes",
+     "16,2 M$"
+    ]
+   ],
+   "r": "Pasó de 10,8 a 21 millones de acciones entre septiembre y diciembre. En diciembre vendió acciones nuevas a 6,50 $, por debajo del mercado.",
+   "f": [
+    [
+     "Resultados oficiales",
+     "https://www.sec.gov/Archives/edgar/data/0001832487/000143774926034281/ex_1035104.htm"
+    ],
+    [
+     "Ampliación",
+     "https://wiseek.ai/ticker/guer/guerrilla-rf-prices-follow-on-at-6-50-share-for-16-25m-gross-proceeds-000143774926038931/"
+    ],
+    [
+     "Acciones actuales",
+     "https://www.morningstar.com/stocks/xnas/guer/quote"
+    ]
+   ]
+  },
+  {
+   "id": "JEN.DE",
+   "n": "Jenoptik",
+   "q": "Óptica y láser alemanes para fabricar chips",
+   "s": [
+    "no",
+    "si",
+    "si",
+    "duda",
+    "duda"
+   ],
+   "l": "No es un cohete, es una empresa rentable con pedidos disparados. Si se convierten en ventas, 2027 puede ser su año bueno.",
+   "d": [
+    [
+     "Pedidos, 9 meses",
+     "+41,4%"
+    ],
+    [
+     "Ventas, 9 meses",
+     "+6,7%"
+    ],
+    [
+     "Cartera pendiente",
+     "903 M€"
+    ],
+    [
+     "Beneficio por acción",
+     "1,28 € (+60%)"
+    ]
+   ],
+   "r": "La dirección avisa de que el margen del tercer trimestre no se debe extrapolar, y no ha subido la previsión de ventas.",
+   "f": [
+    [
+     "Resumen de resultados",
+     "https://www.investing.com/news/company-news/jenoptik-q3-2026-slides-order-intake-surges-41-margin-outlook-raised-93CH-5014698"
+    ]
+   ]
+  },
+  {
+   "id": "IONQ",
+   "n": "IonQ",
+   "q": "Ordenadores cuánticos",
+   "s": [
+    "duda",
+    "si",
+    "si",
+    "no",
+    "si"
+   ],
+   "l": "La cuántica con más ventas de las que he mirado, pero pagas unas 40 veces lo que ingresa. Es una apuesta por el futuro, no por el negocio de hoy.",
+   "d": [
+    [
+     "Ingresos, 3T",
+     "173,8 M$ (+336%)"
+    ],
+    [
+     "Cartera de pedidos",
+     "1.200 M$"
+    ],
+    [
+     "Caja",
+     "1.700 M$"
+    ],
+    [
+     "Precio entre ventas",
+     "40"
+    ]
+   ],
+   "r": "Casi la mitad de los ingresos del trimestre vino de SkyWater, que ha comprado. Las acciones pasaron de 367 a 465 millones en 2026.",
+   "f": [
+    [
+     "Resultados oficiales",
+     "https://www.sec.gov/Archives/edgar/data/0001824920/000119312526449779/ionq-ex99_1.htm"
+    ],
+    [
+     "Crecimiento propio",
+     "https://www.tikr.com/blog/quantum-computing-inc-is-down-46-in-2026-and-worth-less-than-its-cash-and-investments-time-to-load-up"
+    ],
+    [
+     "Valoración",
+     "https://admiralmarkets.com/education/articles/shares/ionq-stock"
+    ]
+   ]
+  },
+  {
+   "id": "DNR.MI",
+   "n": "De Nora",
+   "q": "Electrodos industriales y tratamiento de agua",
+   "s": [
+    "no",
+    "si",
+    "si",
+    "duda",
+    "si"
+   ],
+   "l": "Sólida y a un precio razonable, pero ahora mismo no crece. Encaja como empresa tranquila, no como nicho explosivo.",
+   "d": [
+    [
+     "Pedidos, 9 meses",
+     "+30%"
+    ],
+    [
+     "Ventas propias",
+     "Estables"
+    ],
+    [
+     "Cartera pendiente",
+     "723 M€"
+    ],
+    [
+     "PER",
+     "15 a 16"
+    ]
+   ],
+   "r": "Los pedidos llevan meses subiendo sin que se note en las ventas. Parte de la cartera viene de la compra de IWS.",
+   "f": [
+    [
+     "Resultados oficiales",
+     "https://denora.com/en/newsroom/press-releases/2026/the-board-approves-the-consolidated-results-for-the-first-nine-months-of-2026"
+    ],
+    [
+     "Pedidos",
+     "https://za.investing.com/news/stock-market-news/de-nora-9m-2026-slides-order-surge-drives-backlog-to-723m-93CH-4551207"
+    ],
+    [
+     "Valoración",
+     "https://www.evaluation.it/societa/industrie-de-nora"
+    ]
+   ]
+  }
+ ],
+ "descartadas": [
+  [
+   "POET Technologies",
+   "Ingresa 1 M$ al trimestre y pierde 7,6 M$."
+  ],
+  [
+   "Quantum Computing Inc.",
+   "Su récord de ingresos viene casi todo de empresas compradas, con un margen bruto del 4,5%."
+  ],
+  [
+   "Filtronic",
+   "Las ventas no crecen y SpaceX supone el 68%."
+  ]
+ ]
 }

@@ -35,6 +35,14 @@ def baja(url):
             err = e; time.sleep(2 * (i + 1))
     raise err
 
+BASES = {e["id"]: e.get("base", AN["base"]) for e in AN["recomendaciones"] + AN["radar"]}
+SERIES = {}
+
+def desde(s, dia):
+    """Variación desde el último cierre disponible en esa fecha; None si aún no hay sesiones nuevas."""
+    serie = SERIES.get(s, {}); f = sorted(serie); b = [x for x in f if x <= dia]
+    return round((serie[f[-1]] / serie[b[-1]] - 1) * 100, 1) if b and b[-1] != f[-1] else None
+
 def precio(s):
     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(s)}?range=1y&interval=1d"
     r = json.loads(baja(u))["chart"]["result"][0]
@@ -47,13 +55,13 @@ def precio(s):
     f = sorted(serie); v = [serie[x] for x in f]
     if len(v) < 30: raise ValueError("serie corta")
     rend = [v[i] / v[i-1] - 1 for i in range(len(v)-61 if len(v) > 61 else 1, len(v)-1)]
-    base = [x for x in f if x <= AN["base"]]
+    SERIES[s] = serie
     return {"fecha": f[-1], "p": round(v[-1], 4), "mon": r["meta"].get("currency"),
             "d1": round((v[-1]/v[-2]-1)*100, 2), "dif": round(v[-1]-v[-2], 4),
             "m1": round((v[-1]/v[-22]-1)*100, 1), "a1": round((v[-1]/v[0]-1)*100, 1),
             "max": round(max(v), 2), "min": round(min(v), 2),
             "z": round((v[-1]/v[-2]-1) / (st.pstdev(rend) or 1), 2),
-            "desde": round((v[-1]/serie[base[-1]]-1)*100, 1) if base and base[-1] != f[-1] else None,
+            "desde": desde(s, BASES.get(s, AN["base"])),
             "g": [round(x, 3) for x in v[-60:]]}
 
 def plano(t):
@@ -109,6 +117,9 @@ def main():
     if len(nuevos) < len(simb) / 2: sys.exit("Demasiados fallos: no se toca datos.json")
     precios = {s: nuevos.get(s) or prev.get("precios", {}).get(s) for s in simb}
     precios = {s: p for s, p in precios.items() if p}
+    if "^GSPC" in SERIES:
+        for s in ids:
+            if s in nuevos: precios[s]["spd"] = desde("^GSPC", BASES[s])
     sp = precios.get("^GSPC", {})
     dia = sp.get("fecha")
     nombres = {**MERCADO, **SECTORES}

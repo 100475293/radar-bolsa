@@ -107,7 +107,7 @@ function ficha(e,tipo){const p=D.precios[e.id],si=tipo=='radar'?e.s.map((x,i)=>i
  const s=h('summary',{},h('div',{},h('h3',{},e.n),h('span.s.p',{},e.q)),
   p?h('div.num',{style:'text-align:right'},h('b',{},nf(p.p,2)+' '+(MON[p.mon]||p.mon)),h('div.p.'+col(p.d1),{},pct(p.d1,1))):null,
   tipo=='radar'?h('div.fil',{},si.map(x=>h('i.'+x,{'aria-hidden':'true'})),h('span.s.p',{},cuenta(si))):h('span.ver.'+e.v,{},V[e.v]),
-  h('p.lec',{},e.l),h('span.mas'));
+  h('p.lec',{},e.l,e.base?h('span.s.p',{},' Ficha con precios del '+corta(e.base)+'.'):null),h('span.mas'));
  const c=h('div.cu');
  if(p){c.append(h('p.s.p',{},'Últimas 60 sesiones, hasta el '+corta(p.fecha)),graf(p),h('p.p',{},'Un mes ',h('b.num.'+col(p.m1),{},pct(p.m1)),', un año ',h('b.num.'+col(p.a1),{},pct(p.a1,0)),'. Cierres del último año entre '+nf(p.min,2)+' y '+nf(p.max,2)+'.'));avisos(p).forEach(a=>c.append(h('p.aviso.p',{},a)))}
  c.append(h('dl',{},e.d.map(([a,b])=>h('div',{},h('dt',{},a),h('dd',{},b)))));
@@ -120,11 +120,11 @@ function ficha(e,tipo){const p=D.precios[e.id],si=tipo=='radar'?e.s.map((x,i)=>i
 function escrito(){const R=A.resumen;return h('ul.claves',{},R.puntos.map(x=>h('li',{},h('h3',{},x.t),h('p',{},x.x),h('p.pista',{},x.m),h('p.s.p',{},x.f.map((f,i)=>[i?', ':'',enl(f[0],f[1])]).flat()))))}
 const cuenta=l=>['si','no','duda'].map((k,i)=>[l.filter(x=>x==k).length,['cumple','no','en duda'][i]]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ');
 const mill=(x,m)=>nf(Math.abs(x)/1e6,Math.abs(x)<1e8?1:0)+' M'+(MON[m]||m);
-function auto(e){const p=e.p,m=p.mon,T={si:'Cumple',duda:'En duda'},nueva=(Date.now()-new Date(e.alta))/864e5<8;
+function auto(e){const mia=A.radar.some(x=>x.id==e.id),p=e.p,m=p.mon,T={si:'Cumple',duda:'En duda'},nueva=(Date.now()-new Date(e.alta))/864e5<8;
  const F=[...A.filtros];F[1]='Vende más de 5 millones al trimestre, con margen';
  const l='Vende un '+nf(e.crece,0)+'% más que hace un año'+(e.s[0]=='duda'?', aunque puede deberse a una compra o a un cambio en las cuentas':'')+'. '+(e.anual==null?'No hay datos claros de caja.':e.anual>=0?'Genera caja.':'Gasta más de lo que ingresa'+(e.anos?' y le queda caja para unos '+nf(Math.min(e.anos,20),0)+' años.':'.'));
  const s=h('summary',{},h('div',{},h('h3',{},e.n),h('span.s.p',{},(e.q||'Sector sin clasificar')+(nueva?'. Nueva desde el '+corta(e.alta):''))),h('div.num',{style:'text-align:right'},h('b',{},nf(p.p,2)+' '+(MON[m]||m)),h('div.p.'+col(p.d1),{},pct(p.d1))),
-  h('div.fil',{},e.s.map(x=>h('i.'+x,{'aria-hidden':'true'})),h('span.s.p',{},cuenta(e.s))),h('p.lec',{},l),h('span.mas'));
+  h('div.fil',{},e.s.map(x=>h('i.'+x,{'aria-hidden':'true'})),h('span.s.p',{},cuenta(e.s))),h('p.lec',{},l,mia?h('b',{},' Tiene análisis escrito más abajo.'):null),h('span.mas'));
  const c=h('div.cu',{},h('p.s.p',{},'Últimas 60 sesiones, hasta el '+corta(p.fecha)),graf(p),h('p.p',{},'Un mes ',h('b.num.'+col(p.m1),{},pct(p.m1)),', un año ',h('b.num.'+col(p.a1),{},pct(p.a1,0)),'.'),avisos(p).map(a=>h('p.aviso.p',{},a)),
   h('dl',{},[['Ventas del trimestre',mill(e.ventas,m)],['Margen bruto',nf(e.margen,0)+'%'],['Caja',e.caja==null?'Sin dato':mill(e.caja,m)],['Vale en bolsa',e.vale?mill(e.vale,m):'Sin dato'],['Acciones en un año',e.dil==null?'Sin dato':pct(e.dil)],['Cuentas de',fd(e.mes+'-15',{month:'long',year:'numeric'})]].map(([a,b])=>h('div',{},h('dt',{},a),h('dd',{},b)))),
   h('h4',{},'Filtros'),h('ul.chk',{},e.s.map((x,i)=>h('li',{},h('b.p',{},T[x]),h('span.p',{},F[i])))),
@@ -142,14 +142,14 @@ function pinta(){const f=fd(D.dia);$('fecha').textContent=f[0].toUpperCase()+f.s
   h('h2',{},'Titulares del '+fd(D.noticias_dia,{day:'numeric',month:'long'})),
   h('ul.tit',{},D.noticias.map(n=>{const a=enl('',n.u);a.append(h('b',{},n.t),h('span.s.p',{},n.m.join(', ')));return h('li',{},a)})));
  if(!fresco)$('ayer').append(h('details.f',{style:'margin-top:2rem'},h('summary',{},h('h3',{},'Último resumen escrito'),h('span.s.p',{},corta(A.resumen.dia)),h('span.mas')),h('div.cu',{},escrito())));
- if(R)$('radar').append(h('h2',{},'Las mejores ahora mismo'),h('p',{},'Un buscador revisa cada tres días '+R.miradas+' empresas de tecnología especializada y se queda con las '+R.empresas.length+' que mejor pasan los filtros. '+R.pasan+' los han pasado esta vez.'),h('p.s.p',{},'Búsqueda del '+corta(R.hecho)+'. Es una criba con números: nadie ha leído sus cuentas todavía.'),h('br'),...R.empresas.map(auto),
+ if(R)$('radar').append(h('h2',{},'Las mejores ahora mismo'),h('p',{},'Un buscador revisa cada tres días '+R.miradas+' empresas de tecnología especializada y se queda con las '+R.empresas.length+' que mejor pasan los filtros. '+R.pasan+' los han pasado esta vez.'),h('p.s.p',{},'Búsqueda del '+corta(R.hecho)+'. Es una criba con números: no comprueba, por ejemplo, de cuántos clientes depende cada una.'),h('br'),...R.empresas.map(auto),
   R.salen.length?h('details.f',{},h('summary',{},h('h3',{},'Han salido de la lista'),h('span'),h('span.mas')),h('div.cu',{},h('ul',{},R.salen.map(x=>h('li',{},h('b',{},x.n),' ('+corta(x.f)+'). '+x.x))))):'');
- $('radar').append(h('h2',{},'Con análisis escrito'),h('p',{},'Estas las he estudiado una a una. Ninguna cumple del todo los cinco filtros. Fichas del '+corta(A.fecha)+'.'),h('br'),...A.radar.map(e=>ficha(e,'radar')),
+ $('radar').append(h('h2',{},'Con análisis escrito'),h('p',{},'Estas las he estudiado una a una. Son del '+corta(A.fecha)+', salvo las que indican otra fecha.'),h('br'),...A.radar.map(e=>ficha(e,'radar')),
   h('h2',{},'Miradas y descartadas'),h('ul.claves',{},A.descartadas.map(x=>h('li',{},h('h3',{},x[0]),h('p',{},x[1])))));
- const sp=D.precios['^GSPC'],hay=[...A.recomendaciones,...A.radar].map(e=>[e,D.precios[e.id]]).filter(x=>x[1]&&x[1].desde!=null&&sp.desde!=null);
+ const sp=D.precios['^GSPC'],hay=[...A.recomendaciones,...A.radar].map(e=>[e,D.precios[e.id]]).filter(x=>x[1]&&x[1].desde!=null&&x[1].spd!=null);
  $('recs').append(h('h2',{},'Por dónde empezar a investigar'),h('p',{},A.entorno),h('p.s.p',{},'Fichas del '+corta(A.fecha)+', ordenadas de más a menos interesante.'),h('br'),...A.recomendaciones.map(e=>ficha(e,'rec')),
-  h('h2',{},'¿Acierto?'),h('p',{},hay.length?'Lo que ha hecho cada empresa desde el '+corta(A.base)+' frente al S&P 500. Con menos de seis meses, casi todo es suerte.':'Aquí verás qué hace cada empresa desde el '+corta(A.base)+' frente al S&P 500. Empieza a contar con la próxima sesión.'),
-  hay.length?h('table',{},h('tr',{},['Empresa','Ha hecho','S&P 500','Diferencia'].map(x=>h('th',{scope:'col'},x))),hay.map(([e,p])=>h('tr',{},h('td',{},e.n),h('td.num',{},pct(p.desde)),h('td.num',{},pct(sp.desde)),h('td.num.'+col(p.desde-sp.desde),{},pct(p.desde-sp.desde))))):'')}
+  h('h2',{},'¿Acierto?'),h('p',{},hay.length?'Lo que ha hecho cada empresa desde que escribí su ficha frente al S&P 500. Con menos de seis meses, casi todo es suerte.':'Aquí verás qué hace cada empresa desde el '+corta(A.base)+' frente al S&P 500. Empieza a contar con la próxima sesión.'),
+  hay.length?h('table',{},h('tr',{},['Empresa','Ha hecho','S&P 500','Diferencia'].map(x=>h('th',{scope:'col'},x))),hay.map(([e,p])=>h('tr',{},h('td',{},e.n),h('td.num',{},pct(p.desde)),h('td.num',{},pct(p.spd)),h('td.num.'+col(p.desde-p.spd),{},pct(p.desde-p.spd))))):'')}
 const tabs=[...document.querySelectorAll('nav button')];
 function ir(b,foco){tabs.forEach(t=>{const s=t==b;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;$(t.getAttribute('aria-controls')).hidden=!s});scrollTo(0,0);history.replaceState(null,'','#'+b.getAttribute('aria-controls'));if(foco)b.focus()}
 tabs.forEach((b,i)=>{b.onclick=()=>ir(b);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)ir(tabs[(i+d+3)%3],1)}});
